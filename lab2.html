@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 2: Vacuum Assembly & Troubleshooting | Low-Cost Nanotechnology</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--primary-blue:#003366;--secondary-blue:#336699;--accent-teal:#009999;--accent-gold:#CC9900;--light-gray:#F0F0F0;--medium-gray:#CCCCCC;--dark-gray:#333333;--white:#FFFFFF;--success-green:#009933;--warning-orange:#FF6600;--error-red:#CC0000;--highlight-yellow:#FFFF99}
+        body{font-family:Georgia,'Times New Roman',serif;line-height:1.8;color:var(--dark-gray);background:var(--light-gray)}
+        .skip-link{position:absolute;top:-100px;left:0;background:var(--primary-blue);color:var(--white);padding:10px 20px;z-index:10000;text-decoration:none}
+        .skip-link:focus{top:0}
+        header{background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));color:var(--white);padding:20px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 6px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+        .logo-section{display:flex;align-items:center;gap:15px}
+        .logo-icon{width:50px;height:50px;background:var(--accent-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:var(--primary-blue)}
+        .site-title{font-size:1.3rem;font-weight:bold}
+        .site-subtitle{font-size:0.85rem;opacity:0.9}
+        .nav-buttons{display:flex;gap:10px;flex-wrap:wrap}
+        .nav-btn{background:rgba(255,255,255,0.15);color:var(--white);border:2px solid rgba(255,255,255,0.3);padding:8px 16px;border-radius:25px;text-decoration:none;font-size:0.9rem;transition:all 0.3s}
+        .nav-btn:hover{background:var(--accent-gold);color:var(--primary-blue);border-color:var(--accent-gold)}
+        main{max-width:1200px;margin:0 auto;padding:30px 20px}
+        .lab-header{background:linear-gradient(135deg,var(--secondary-blue),var(--accent-teal));color:var(--white);padding:40px;border-radius:12px;margin-bottom:30px}
+        .lab-header h1{font-size:2.2rem;margin-bottom:10px}
+        .lab-meta{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:0.95rem}
+        .lab-meta span{background:rgba(255,255,255,0.2);padding:8px 15px;border-radius:20px}
+        .learning-objectives{background:#E3F2FD;padding:25px;border-radius:10px;margin-bottom:30px}
+        .learning-objectives h3{color:var(--primary-blue);margin-bottom:15px;font-size:1.3rem}
+        .learning-objectives ul{margin-left:25px}
+        .learning-objectives li{margin-bottom:10px}
+        .tabs{border-bottom:3px solid var(--medium-gray);margin-bottom:25px;display:flex;flex-wrap:wrap;gap:5px}
+        .tab-btn{background:var(--light-gray);border:none;padding:15px 25px;cursor:pointer;font-size:1rem;transition:all 0.3s;border-radius:10px 10px 0 0;font-weight:500}
+        .tab-btn:hover{background:var(--medium-gray)}
+        .tab-btn.active{background:var(--primary-blue);color:var(--white)}
+        .tab-content{display:none;animation:fadeIn 0.4s ease}
+        .tab-content.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .card{background:var(--white);border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,0.1);margin-bottom:25px;overflow:hidden}
+        .card-header{background:var(--primary-blue);color:var(--white);padding:18px 25px;font-size:1.2rem;font-weight:bold}
+        .card-body{padding:30px}
+        .content-section{margin-bottom:30px}
+        .content-section h3{color:var(--primary-blue);font-size:1.4rem;margin:30px 0 15px;padding-bottom:10px;border-bottom:3px solid var(--accent-teal)}
+        .content-section h4{color:var(--secondary-blue);font-size:1.15rem;margin:25px 0 12px}
+        .content-section p{margin-bottom:15px}
+        .key-concept{background:linear-gradient(135deg,#E6F3FF,#F0F8FF);border-left:5px solid var(--secondary-blue);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .key-concept h4{margin-top:0;color:var(--primary-blue);font-size:1.1rem}
+        .example-box{background:#E8F5E9;border-left:5px solid var(--success-green);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .example-box h4{color:var(--success-green);margin-top:0;font-size:1.1rem}
+        .industry-note{background:#F3E5F5;border-left:5px solid #9C27B0;padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .industry-note h4{color:#9C27B0;margin-top:0;font-size:1.1rem}
+        .safety-warning{background:#FFF3CD;border-left:5px solid var(--warning-orange);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .safety-warning h4{color:var(--warning-orange);margin-top:0;font-size:1.1rem}
+        .danger-warning{background:#FFEBEE;border-left:5px solid var(--error-red);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .danger-warning h4{color:var(--error-red);margin-top:0;font-size:1.1rem}
+        .formula-box{background:var(--highlight-yellow);padding:25px;border-radius:10px;text-align:center;font-size:1.3rem;font-family:'Courier New',monospace;margin:25px 0}
+        .two-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin:25px 0}
+        .three-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:25px 0}
+        .column-box{background:var(--white);padding:25px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .data-table{width:100%;border-collapse:collapse;margin:25px 0;font-size:0.95rem}
+        .data-table th,.data-table td{padding:14px 16px;text-align:left;border:1px solid var(--medium-gray)}
+        .data-table th{background:var(--primary-blue);color:var(--white);font-weight:600}
+        .data-table tr:nth-child(even){background:var(--light-gray)}
+        .data-table tr:hover{background:var(--highlight-yellow)}
+        .procedure-steps{counter-reset:step-counter;list-style:none;margin:25px 0}
+        .procedure-step{position:relative;padding-left:70px;margin-bottom:30px;min-height:55px}
+        .procedure-step::before{counter-increment:step-counter;content:counter(step-counter);position:absolute;left:0;top:0;width:50px;height:50px;background:var(--accent-teal);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.3rem}
+        .step-title{font-weight:bold;color:var(--primary-blue);margin-bottom:10px;font-size:1.05rem}
+        .discussion-questions{background:#FFF8E1;padding:25px;border-radius:10px;margin:25px 0}
+        .discussion-questions h4{color:var(--warning-orange);margin-bottom:15px;font-size:1.1rem}
+        .discussion-questions ol{margin-left:25px}
+        .discussion-questions li{margin-bottom:12px}
+        .simulation-container{background:var(--light-gray);border-radius:10px;padding:25px;margin:25px 0}
+        .simulation-canvas{background:var(--white);border:3px solid var(--medium-gray);border-radius:8px;width:100%;max-width:700px;height:450px;margin:0 auto 25px;display:block}
+        .simulation-controls{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;align-items:center}
+        .sim-btn{background:var(--accent-teal);color:var(--white);border:none;padding:14px 28px;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:600;transition:all 0.3s}
+        .sim-btn:hover{background:var(--secondary-blue);transform:translateY(-2px)}
+        .sim-btn:disabled{background:var(--medium-gray);cursor:not-allowed;transform:none}
+        .slider-container{display:flex;align-items:center;gap:12px}
+        .slider-container label{font-weight:600;min-width:90px}
+        .slider-container input[type="range"]{width:140px;cursor:pointer}
+        .slider-value{background:var(--primary-blue);color:var(--white);padding:8px 14px;border-radius:6px;min-width:80px;text-align:center;font-weight:600}
+        .quiz-container{background:var(--white);border-radius:10px;padding:30px;box-shadow:0 3px 15px rgba(0,0,0,0.1)}
+        .quiz-question{margin-bottom:30px;padding-bottom:25px;border-bottom:2px solid var(--light-gray)}
+        .question-text{font-weight:bold;margin-bottom:18px;color:var(--primary-blue);font-size:1.05rem}
+        .quiz-options{display:flex;flex-direction:column;gap:12px}
+        .quiz-option{display:flex;align-items:center;gap:12px;padding:15px 18px;background:var(--light-gray);border-radius:8px;cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+        .quiz-option:hover{background:var(--highlight-yellow);border-color:var(--accent-gold)}
+        .quiz-option.correct{background:#C8E6C9;border-color:var(--success-green)}
+        .quiz-option.incorrect{background:#FFCDD2;border-color:var(--error-red)}
+        .quiz-option input[type="radio"]{width:22px;height:22px;cursor:pointer}
+        .quiz-feedback{margin-top:15px;padding:15px;border-radius:8px;display:none}
+        .quiz-feedback.show{display:block}
+        .quiz-feedback.correct{background:#C8E6C9;border-left:4px solid var(--success-green)}
+        .quiz-feedback.incorrect{background:#FFCDD2;border-left:4px solid var(--error-red)}
+        .quiz-score{text-align:center;padding:25px;background:var(--primary-blue);color:var(--white);border-radius:10px;margin-top:25px}
+        .tooltip-term{border-bottom:2px dotted var(--accent-teal);cursor:help;position:relative;color:var(--secondary-blue);font-weight:600}
+        .tooltip-content{position:fixed;background:var(--dark-gray);color:var(--white);padding:18px;border-radius:10px;font-size:0.92rem;width:320px;max-width:90vw;opacity:0;visibility:hidden;transition:opacity 0.3s;z-index:9999;box-shadow:0 6px 25px rgba(0,0,0,0.35);font-weight:normal;line-height:1.7;pointer-events:none}
+        .tooltip-term:hover .tooltip-content,.tooltip-term:focus .tooltip-content{opacity:1;visibility:visible}
+        .nav-footer{background:var(--white);padding:25px;border-radius:10px;margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;box-shadow:0 3px 15px rgba(0,0,0,0.1)}
+        .nav-footer a{display:inline-flex;align-items:center;gap:8px;padding:12px 25px;background:var(--accent-teal);color:var(--white);text-decoration:none;border-radius:8px;font-weight:600;transition:all 0.3s}
+        .nav-footer a:hover{background:var(--secondary-blue)}
+        .nav-footer .disabled{background:var(--medium-gray);cursor:not-allowed}
+        footer{background:var(--dark-gray);color:var(--white);padding:40px 20px;margin-top:50px}
+        .footer-content{max-width:1200px;margin:0 auto;text-align:center}
+        .footer-content p{margin-bottom:10px;font-size:0.95rem}
+        .diagram-container{background:var(--white);border:2px solid var(--medium-gray);border-radius:10px;padding:20px;margin:25px 0;text-align:center}
+        .diagram-svg{max-width:100%;height:auto}
+        .diagram-caption{font-style:italic;color:var(--dark-gray);margin-top:15px;font-size:0.95rem}
+        .pressure-bar{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+        .pressure-segment{display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:bold;font-size:0.85rem;text-shadow:1px 1px 2px rgba(0,0,0,0.3)}
+        .checklist{background:#E8F5E9;padding:20px;border-radius:10px;margin:20px 0}
+        .checklist h4{color:var(--success-green);margin-bottom:15px}
+        .checklist-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding:10px;background:var(--white);border-radius:6px}
+        .checklist-item input[type="checkbox"]{width:20px;height:20px;margin-top:3px;cursor:pointer}
+        @media(max-width:768px){
+            .header-content{flex-direction:column;text-align:center}
+            .lab-header h1{font-size:1.7rem}
+            .tab-btn{padding:12px 18px;font-size:0.9rem}
+            .procedure-step{padding-left:60px}
+            .procedure-step::before{width:42px;height:42px;font-size:1.1rem}
+            .two-column,.three-column{grid-template-columns:1fr}
+            .nav-footer{justify-content:center}
+        }
+        a:focus,button:focus,input:focus{outline:3px solid var(--accent-gold);outline-offset:2px}
+        @media print{.tabs,.simulation-container,.quiz-container,.nav-footer{display:none}.tab-content{display:block!important}}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon" aria-hidden="true">2</div>
+                <div>
+                    <div class="site-title">Low-Cost Nanotechnology Lab Manual</div>
+                    <div class="site-subtitle">Lab 2: Vacuum Assembly &amp; Troubleshooting</div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">&#8592; Course Home</a>
+                <a href="lab1.html" class="nav-btn">&#8592; Previous Lab</a>
+                <a href="lab3.html" class="nav-btn">Next Lab &#8594;</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="lab-header">
+            <h1>Lab 2 &mdash; Vacuum Assembly &amp; Troubleshooting</h1>
+            <p>Master the fundamentals of vacuum system design, assembly, and leak detection essential for semiconductor manufacturing and nanotechnology research.</p>
+            <div class="lab-meta">
+                <span>&#9201; Duration: 3-4 Hours</span>
+                <span>&#128218; Lecture + Hands-On</span>
+                <span> Assembly Required</span>
+                <span> Simulation Included</span>
+            </div>
+        </div>
+
+        <div class="learning-objectives">
+            <h3>&#127919; Learning Objectives</h3>
+            <p>Upon completion of this lab, students will be able to:</p>
+            <ul>
+                <li>Explain why vacuum environments are essential for nanotechnology and semiconductor manufacturing processes</li>
+                <li>Identify and describe the operating principles of different vacuum pump types (rotary vane, scroll, turbo, diffusion)</li>
+                <li>Classify vacuum pressure ranges and match appropriate pump technologies to each range</li>
+                <li>Distinguish between real leaks and virtual leaks, explaining their causes and diagnostic differences</li>
+                <li>Demonstrate proper vacuum system assembly procedures including O-ring handling and fitting connections</li>
+                <li>Apply systematic troubleshooting techniques to identify and locate leaks in vacuum systems</li>
+                <li>Interpret vacuum gauge readings and pump-down curves to diagnose system performance</li>
+                <li>Follow safety protocols when working with vacuum equipment and associated hazards</li>
+            </ul>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="lecture">&#128214; Lecture Content</button>
+            <button class="tab-btn" data-tab="experiment"> Experiment</button>
+            <button class="tab-btn" data-tab="simulation"> Simulation</button>
+            <button class="tab-btn" data-tab="quiz">&#10003; Knowledge Check</button>
+        </div>
+
+        <!-- LECTURE CONTENT TAB -->
+        <div id="lecture" class="tab-content active">
+            
+            <div class="card">
+                <div class="card-header">Part 1: Introduction to Vacuum Technology</div>
+                <div class="card-body">
+                    
+                    <div class="content-section">
+                        <h3>Why Vacuum Matters in Nanotechnology</h3>
+                        <p>Nanotechnology operates at the atomic and molecular level, demanding an environment with minimal disruption. <span class="tooltip-term" tabindex="0">Vacuum systems<span class="tooltip-content">Engineered systems that create and maintain low-pressure environments by removing gas molecules from an enclosed space. Critical for contamination control and precise material manipulation in nanofabrication.</span></span> become crucial by evacuating a chamber and significantly reducing the number of molecules present. This creates the controlled environment essential for various nanotechnology processes.</p>
+                        
+                        <div class="key-concept">
+                            <h4> The Importance of Low Pressure</h4>
+                            <p>Consider that at atmospheric pressure (760 Torr), there are approximately <strong>2.5 &times; 10<sup>19</sup> molecules per cubic centimeter</strong> of air. Even a "high vacuum" of 10<sup>-6</sup> Torr still contains about <strong>3 &times; 10<sup>10</sup> molecules per cubic centimeter</strong>&mdash;but that's a reduction of <strong>9 orders of magnitude</strong>!</p>
+                            <p style="margin-top:15px;">This dramatic reduction in molecular density is what enables the precise control required for nanoscale manufacturing.</p>
+                        </div>
+
+                        <h4>Three Critical Reasons for Vacuum in Nanofabrication</h4>
+                        
+                        <div class="three-column">
+                            <div class="column-box" style="background:#E3F2FD;border-top:4px solid var(--secondary-blue);">
+                                <h4 style="color:var(--primary-blue);">1. Contamination Control</h4>
+                                <p>Even a single foreign molecule can disrupt the delicate assembly of nanostructures or skew material analysis results. Vacuum dramatically reduces air molecules, minimizing contamination risk and ensuring the integrity of nanomaterials.</p>
+                            </div>
+                            <div class="column-box" style="background:#E8F5E9;border-top:4px solid var(--success-green);">
+                                <h4 style="color:var(--success-green);">2. Extended Mean Free Path</h4>
+                                <p>The <span class="tooltip-term" tabindex="0">mean free path<span class="tooltip-content">The average distance a molecule travels before colliding with another molecule. At atmospheric pressure, this is only ~68 nm. In high vacuum (10<sup>-6</sup> Torr), it extends to ~50 meters!</span></span>&mdash;the average distance molecules travel before collision&mdash;is minuscule at atmospheric pressure. Vacuum extends this path, enabling precise control of atom and molecule movement during deposition processes.</p>
+                            </div>
+                            <div class="column-box" style="background:#FFF3E0;border-top:4px solid var(--warning-orange);">
+                                <h4 style="color:var(--warning-orange);">3. Process Control</h4>
+                                <p>Vacuum allows manufacturers to regulate conditions within process chambers&mdash;from controlling overall pressure to dictating exact gas composition. This level of control is impossible at atmospheric pressure.</p>
+                            </div>
+                        </div>
+
+                        <div class="industry-note">
+                            <h4>&#127981; Industry Applications</h4>
+                            <p>Vacuum technology is foundational to modern manufacturing. Products that would not exist without vacuum processes include:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li><strong>Integrated circuits:</strong> All semiconductor chips require vacuum for deposition and etching</li>
+                                <li><strong>Solar panels:</strong> Thin-film photovoltaics rely on vacuum deposition</li>
+                                <li><strong>Display screens:</strong> OLED and LCD manufacturing uses vacuum processes</li>
+                                <li><strong>Medical devices:</strong> Coatings on implants and surgical tools</li>
+                                <li><strong>Automotive:</strong> Decorative and functional coatings</li>
+                                <li><strong>Food packaging:</strong> Barrier coatings and vacuum sealing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Vacuum Pressure Ranges</h3>
+                        <p>Vacuum is not a single condition but a spectrum of pressures. Different processes require different vacuum levels, and different pump technologies are needed to achieve them.</p>
+                        
+                        <div class="diagram-container">
+                            <div class="pressure-bar">
+                                <div class="pressure-segment" style="background:#66BB6A;flex:1;">Rough</div>
+                                <div class="pressure-segment" style="background:#42A5F5;flex:1.5;">Medium</div>
+                                <div class="pressure-segment" style="background:#7E57C2;flex:2;">High</div>
+                                <div class="pressure-segment" style="background:#EC407A;flex:1.5;">Ultra-High</div>
+                            </div>
+                            <p class="diagram-caption">Vacuum pressure ranges from atmospheric (760 Torr) to ultra-high vacuum (&lt;10<sup>-9</sup> Torr)</p>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Vacuum Range</th>
+                                    <th>Pressure (Torr)</th>
+                                    <th>Molecules/cm<sup>3</sup></th>
+                                    <th>Mean Free Path</th>
+                                    <th>Typical Applications</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Atmospheric</strong></td>
+                                    <td>760</td>
+                                    <td>2.5 &times; 10<sup>19</sup></td>
+                                    <td>~68 nm</td>
+                                    <td>Normal air pressure</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Rough (Low)</strong></td>
+                                    <td>760 &ndash; 10<sup>-2</sup></td>
+                                    <td>10<sup>19</sup> &ndash; 10<sup>14</sup></td>
+                                    <td>68 nm &ndash; 0.5 cm</td>
+                                    <td>Vacuum packaging, drying, holding</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Medium</strong></td>
+                                    <td>10<sup>-2</sup> &ndash; 10<sup>-3</sup></td>
+                                    <td>10<sup>14</sup> &ndash; 10<sup>13</sup></td>
+                                    <td>0.5 &ndash; 5 cm</td>
+                                    <td>Plasma processes, sputtering</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>High (HV)</strong></td>
+                                    <td>10<sup>-3</sup> &ndash; 10<sup>-9</sup></td>
+                                    <td>10<sup>13</sup> &ndash; 10<sup>7</sup></td>
+                                    <td>5 cm &ndash; 50 km</td>
+                                    <td>Thin film deposition, electron microscopy</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ultra-High (UHV)</strong></td>
+                                    <td>&lt;10<sup>-9</sup></td>
+                                    <td>&lt;10<sup>7</sup></td>
+                                    <td>&gt;50 km</td>
+                                    <td>Surface science, MBE, particle accelerators</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="example-box">
+                            <h4>&#128269;Š Worked Example: Mean Free Path Calculation</h4>
+                            <p>The mean free path (&#955;) can be estimated using the simplified formula for air at room temperature:</p>
+                            <div class="formula-box">
+                                &#955; (cm) &#8776; 5 &times; 10<sup>-3</sup> / P (Torr)
+                            </div>
+                            <p><strong>Example:</strong> Calculate the mean free path at 10<sup>-6</sup> Torr.</p>
+                            <p style="margin-top:10px;"><strong>Solution:</strong></p>
+                            <p>&#955; = 5 &times; 10<sup>-3</sup> / 10<sup>-6</sup> = 5 &times; 10<sup>3</sup> cm = <strong>50 meters</strong></p>
+                            <p style="margin-top:15px;">This means at high vacuum, a molecule can travel 50 meters on average before hitting another molecule&mdash;compared to only 68 nanometers at atmospheric pressure!</p>
+                        </div>
+
+                        <h4>Pressure Unit Conversions</h4>
+                        <p>Vacuum pressures are expressed in various units. Here are common conversions:</p>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Equivalent to 1 Torr</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Torr (mmHg)</td><td>1</td><td>Most common in US vacuum industry</td></tr>
+                                <tr><td>milliTorr (mTorr)</td><td>0.001</td><td>Common for high vacuum ranges</td></tr>
+                                <tr><td>Pascal (Pa)</td><td>133.3</td><td>SI unit, used internationally</td></tr>
+                                <tr><td>millibar (mbar)</td><td>1.333</td><td>Common in European industry</td></tr>
+                                <tr><td>Atmosphere (atm)</td><td>1/760</td><td>1 atm = 760 Torr</td></tr>
+                                <tr><td>PSI</td><td>0.0193</td><td>Pounds per square inch</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Part 2: Vacuum Pump Technologies</div>
+                <div class="card-body">
+                    
+                    <div class="content-section">
+                        <h3>How Vacuum Pumps Work</h3>
+                        <p><span class="tooltip-term" tabindex="0">Vacuum pumps<span class="tooltip-content">Devices that remove gas molecules from an enclosed space by transferring them from low pressure to high pressure. They function as one-way valves for gas molecules.</span></span> are essentially one-way valves for gas molecules. They transfer gas from a low-pressure region (the vacuum chamber) to a higher-pressure region (ultimately the atmosphere). Understanding different pump types is essential for designing effective vacuum systems.</p>
+
+                        <div class="diagram-container">
+                            <svg class="diagram-svg" viewBox="0 0 700 200" aria-label="Pump operating pressure ranges diagram">
+                                <defs>
+                                    <linearGradient id="atmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#66BB6A"/>
+                                        <stop offset="100%" style="stop-color:#43A047"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Pressure scale -->
+                                <rect x="50" y="30" width="600" height="25" fill="#E0E0E0" rx="5"/>
+                                <text x="50" y="20" font-size="11" fill="#333">ATM</text>
+                                <text x="130" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>1</sup></text>
+                                <text x="210" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>2</sup></text>
+                                <text x="290" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>3</sup></text>
+                                <text x="370" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>5</sup></text>
+                                <text x="450" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>7</sup></text>
+                                <text x="530" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>9</sup></text>
+                                <text x="610" y="20" font-size="11" fill="#333">10<sup>-</sup><sup>1</sup><sup>1</sup></text>
+                                
+                                <!-- Pump ranges -->
+                                <rect x="50" y="70" width="200" height="25" fill="#4CAF50" rx="5"/>
+                                <text x="100" y="87" font-size="12" fill="white" font-weight="bold">Rotary Vane (Mechanical)</text>
+                                
+                                <rect x="50" y="100" width="180" height="25" fill="#2196F3" rx="5"/>
+                                <text x="90" y="117" font-size="12" fill="white" font-weight="bold">Scroll Pump (Dry)</text>
+                                
+                                <rect x="200" y="130" width="350" height="25" fill="#9C27B0" rx="5"/>
+                                <text x="320" y="147" font-size="12" fill="white" font-weight="bold">Turbomolecular Pump</text>
+                                
+                                <rect x="200" y="160" width="300" height="25" fill="#FF5722" rx="5"/>
+                                <text x="300" y="177" font-size="12" fill="white" font-weight="bold">Diffusion Pump</text>
+                            </svg>
+                            <p class="diagram-caption">Figure 2.1: Operating pressure ranges for common vacuum pump types (Torr)</p>
+                        </div>
+
+                        <h4>Roughing Pumps (Atmospheric to ~10<sup>-3</sup> Torr)</h4>
+                        <p>Roughing pumps remove the bulk of atmospheric gas and create the initial vacuum. They are called "roughing" because they handle the rough work of removing the majority of molecules.</p>
+                        
+                        <div class="two-column">
+                            <div class="column-box" style="background:#E8F5E9;">
+                                <h4 style="color:var(--success-green);"> Rotary Vane Pump (Oil-Sealed)</h4>
+                                <p><strong>How it works:</strong> A rotor with spring-loaded vanes rotates inside an eccentric cavity. Oil provides the seal between vanes and housing, trapping and compressing gas before expelling it.</p>
+                                <p style="margin-top:10px;"><strong>Pressure range:</strong> ATM to 10<sup>-2</sup> &ndash; 10<sup>-3</sup> Torr</p>
+                                <p><strong>Cost:</strong> $1,000 &ndash; $3,000</p>
+                                <p style="margin-top:10px;"><strong>Advantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Robust and reliable</li>
+                                    <li>Relatively inexpensive</li>
+                                    <li>High pumping speed</li>
+                                </ul>
+                                <p style="margin-top:10px;"><strong>Disadvantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li><span class="tooltip-term" tabindex="0">Back-streaming<span class="tooltip-content">Oil vapor from the pump migrating back into the vacuum chamber. Can contaminate processes and deposit oil films on surfaces. Major concern for clean processes.</span></span> of oil vapor</li>
+                                    <li>Requires regular oil changes</li>
+                                    <li>Cannot pump certain gases</li>
+                                </ul>
+                            </div>
+                            <div class="column-box" style="background:#E3F2FD;">
+                                <h4 style="color:var(--secondary-blue);">&#127775; Scroll Pump (Dry)</h4>
+                                <p><strong>How it works:</strong> Two interleaved spiral scrolls&mdash;one stationary, one orbiting&mdash;create moving pockets that trap and compress gas toward the center exhaust.</p>
+                                <p style="margin-top:10px;"><strong>Pressure range:</strong> ATM to 10<sup>-2</sup> Torr</p>
+                                <p><strong>Cost:</strong> $10,000+</p>
+                                <p style="margin-top:10px;"><strong>Advantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>No oil contamination</li>
+                                    <li>Lower vibration</li>
+                                    <li>Clean for sensitive processes</li>
+                                </ul>
+                                <p style="margin-top:10px;"><strong>Disadvantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Higher cost</li>
+                                    <li>Lower ultimate pressure</li>
+                                    <li>Tip seal wear over time</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4>High Vacuum Pumps (10<sup>-3</sup> to 10<sup>-10</sup> Torr)</h4>
+                        <p>High vacuum pumps cannot operate at atmospheric pressure&mdash;they require a roughing pump to first reduce pressure to their operating range. This is called the <strong>"backing" or "foreline"</strong> pressure.</p>
+                        
+                        <div class="two-column">
+                            <div class="column-box" style="background:#F3E5F5;">
+                                <h4 style="color:#9C27B0;">&#9889; Turbomolecular Pump</h4>
+                                <p><strong>How it works:</strong> Multiple stages of angled rotor and stator blades spin at 20,000&ndash;90,000 RPM. Blades impart momentum to gas molecules, directing them toward the exhaust.</p>
+                                <p style="margin-top:10px;"><strong>Pressure range:</strong> 10<sup>-3</sup> to 10<sup>-10</sup> Torr</p>
+                                <p><strong>Backing required:</strong> &lt;1 Torr</p>
+                                <p style="margin-top:10px;"><strong>Advantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Clean, oil-free operation</li>
+                                    <li>Fast pump-down</li>
+                                    <li>Reliable compression</li>
+                                </ul>
+                                <p style="margin-top:10px;"><strong>Disadvantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Very expensive ($5,000+)</li>
+                                    <li>Can be "dumped" (destroyed if exposed to atmosphere while running)</li>
+                                    <li>Sensitive to particles</li>
+                                </ul>
+                            </div>
+                            <div class="column-box" style="background:#FFF3E0;">
+                                <h4 style="color:var(--warning-orange);"> Diffusion Pump</h4>
+                                <p><strong>How it works:</strong> Hot oil (or mercury) is vaporized and ejected through nozzles as high-speed jets. These jets entrain and direct gas molecules downward toward the backing pump.</p>
+                                <p style="margin-top:10px;"><strong>Pressure range:</strong> 10<sup>-2</sup> to 10<sup>-8</sup> Torr</p>
+                                <p><strong>Backing required:</strong> &lt;0.5 Torr</p>
+                                <p style="margin-top:10px;"><strong>Advantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>No moving parts</li>
+                                    <li>Cannot be "dumped"</li>
+                                    <li>Lower cost than turbo</li>
+                                </ul>
+                                <p style="margin-top:10px;"><strong>Disadvantages:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Significant oil back-streaming</li>
+                                    <li>Requires cooling water</li>
+                                    <li>Being phased out in favor of turbo pumps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="danger-warning">
+                            <h4>&#9888; Critical Safety: Pump "Dumping"</h4>
+                            <p><strong>Turbomolecular pumps can be catastrophically damaged if exposed to atmospheric pressure while running at full speed.</strong> This is called "dumping" the pump.</p>
+                            <p style="margin-top:15px;">When a turbo pump is dumped:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li>Dense atmospheric gas creates extreme drag on the blades</li>
+                                <li>Blades can shatter at high RPM, destroying the pump</li>
+                                <li>Fragments may be ejected, creating safety hazards</li>
+                                <li>Replacement cost: $5,000 &ndash; $50,000+</li>
+                            </ul>
+                            <p style="margin-top:15px;"><strong>Always ensure proper venting procedures and interlocks are in place!</strong></p>
+                        </div>
+
+                        <h4>Pump Operating Pressure Summary</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Pump Type</th>
+                                    <th colspan="11">Operating Pressure Range (Torr)</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th>10<sup>-11</sup></th>
+                                    <th>10<sup>-10</sup></th>
+                                    <th>10<sup>-9</sup></th>
+                                    <th>10<sup>-8</sup></th>
+                                    <th>10<sup>-7</sup></th>
+                                    <th>10<sup>-6</sup></th>
+                                    <th>10<sup>-5</sup></th>
+                                    <th>10<sup>-4</sup></th>
+                                    <th>10<sup>-3</sup></th>
+                                    <th>10<sup>-2</sup></th>
+                                    <th>ATM</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Rotary Vane</strong></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td style="background:#4CAF50;"></td>
+                                    <td style="background:#4CAF50;"></td>
+                                    <td style="background:#4CAF50;">&#10003;</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scroll</strong></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td style="background:#2196F3;"></td>
+                                    <td style="background:#2196F3;">&#10003;</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Turbo</strong></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;"></td>
+                                    <td style="background:#9C27B0;">&#10003;</td>
+                                    <td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Diffusion</strong></td>
+                                    <td></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;"></td>
+                                    <td style="background:#FF5722;">&#10003;</td>
+                                    <td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Cryo</strong></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;"></td>
+                                    <td style="background:#00BCD4;">&#10003;</td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Part 3: Leaks &mdash; Types, Causes, and Detection</div>
+                <div class="card-body">
+                    
+                    <div class="content-section">
+                        <h3>Understanding Vacuum Leaks</h3>
+                        <p>Once a vacuum system is assembled, it will likely have errors leading to leaks or other issues. Understanding the different types of leaks and their causes is essential for effective troubleshooting.</p>
+
+                        <div class="key-concept">
+                            <h4> The Two Types of Leaks</h4>
+                            <p>Vacuum leaks fall into two fundamental categories, each with distinct causes and diagnostic signatures:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li><strong>Real Leaks:</strong> Physical pathways allowing external atmosphere to enter</li>
+                                <li><strong>Virtual Leaks:</strong> Internal sources of gas that mimic leak behavior</li>
+                            </ul>
+                        </div>
+
+                        <div class="two-column">
+                            <div class="column-box" style="background:#FFEBEE;border:2px solid var(--error-red);">
+                                <h4 style="color:var(--error-red);">&#128680; Real Leaks</h4>
+                                <p><strong>Definition:</strong> Physical defects allowing outside atmosphere to enter the vacuum chamber.</p>
+                                <p style="margin-top:15px;"><strong>Common Causes:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Improperly seated O-rings</li>
+                                    <li>Cracked or damaged seals</li>
+                                    <li>Loose fitting connections</li>
+                                    <li>Cracks in chamber walls or welds</li>
+                                    <li>Debris (hair, dust) on sealing surfaces</li>
+                                    <li>Damaged or worn gaskets</li>
+                                </ul>
+                                <p style="margin-top:15px;"><strong>Characteristic:</strong> Pressure rises linearly over time when pump is isolated</p>
+                                <p style="margin-top:15px;"><strong>Impact:</strong> Affects both pump-down time AND ultimate pressure</p>
+                            </div>
+                            <div class="column-box" style="background:#FFF3E0;border:2px solid var(--warning-orange);">
+                                <h4 style="color:var(--warning-orange);">&#9888; Virtual Leaks</h4>
+                                <p><strong>Definition:</strong> Internal sources of gas originating from within the vacuum chamber itself&mdash;no external air entry.</p>
+                                <p style="margin-top:15px;"><strong>Common Causes:</strong></p>
+                                <ul style="margin-left:20px;">
+                                    <li>Trapped gas in blind holes or screw threads</li>
+                                    <li>Water vapor evaporating from surfaces</li>
+                                    <li><span class="tooltip-term" tabindex="0">Outgassing<span class="tooltip-content">The release of gas absorbed in or adsorbed on materials. All materials outgas to some degree, especially plastics, elastomers, and porous materials.</span></span> from materials</li>
+                                    <li>Dissolved gas escaping from oils/greases</li>
+                                    <li>Permeation through elastomer seals</li>
+                                </ul>
+                                <p style="margin-top:15px;"><strong>Characteristic:</strong> Pressure rise rate decreases over time (exponential decay)</p>
+                                <p style="margin-top:15px;"><strong>Impact:</strong> Affects pump-down time but NOT ultimate pressure</p>
+                            </div>
+                        </div>
+
+                        <div class="diagram-container">
+                            <svg class="diagram-svg" viewBox="0 0 700 300" aria-label="Pump-down curves showing real vs virtual leak signatures">
+                                <!-- Graph axes -->
+                                <line x1="80" y1="250" x2="650" y2="250" stroke="#333" stroke-width="2"/>
+                                <line x1="80" y1="250" x2="80" y2="30" stroke="#333" stroke-width="2"/>
+                                
+                                <!-- Axis labels -->
+                                <text x="360" y="285" text-anchor="middle" font-size="14" fill="#333">Time</text>
+                                <text x="30" y="140" text-anchor="middle" font-size="14" fill="#333" transform="rotate(-90, 30, 140)">Pressure (log scale)</text>
+                                
+                                <!-- Grid lines -->
+                                <line x1="80" y1="80" x2="650" y2="80" stroke="#DDD" stroke-width="1" stroke-dasharray="5,5"/>
+                                <line x1="80" y1="140" x2="650" y2="140" stroke="#DDD" stroke-width="1" stroke-dasharray="5,5"/>
+                                <line x1="80" y1="200" x2="650" y2="200" stroke="#DDD" stroke-width="1" stroke-dasharray="5,5"/>
+                                
+                                <!-- Ideal curve (green) -->
+                                <path d="M 80 50 Q 200 120 350 200 Q 500 230 650 240" stroke="#4CAF50" stroke-width="3" fill="none"/>
+                                <text x="580" y="230" font-size="12" fill="#4CAF50" font-weight="bold">Ideal (no leaks)</text>
+                                
+                                <!-- Real leak curve (red) -->
+                                <path d="M 80 50 Q 200 100 350 150 L 650 150" stroke="#F44336" stroke-width="3" fill="none"/>
+                                <text x="580" y="140" font-size="12" fill="#F44336" font-weight="bold">Real Leak</text>
+                                
+                                <!-- Virtual leak curve (orange) -->
+                                <path d="M 80 50 Q 150 100 250 160 Q 400 210 650 235" stroke="#FF9800" stroke-width="3" fill="none"/>
+                                <text x="550" y="210" font-size="12" fill="#FF9800" font-weight="bold">Virtual Leak</text>
+                                
+                                <!-- Y-axis labels -->
+                                <text x="70" y="55" text-anchor="end" font-size="11" fill="#333">High</text>
+                                <text x="70" y="245" text-anchor="end" font-size="11" fill="#333">Low</text>
+                            </svg>
+                            <p class="diagram-caption">Figure 2.2: Pump-down curves showing characteristic signatures of real leaks (plateaus at elevated pressure) vs. virtual leaks (slow approach to ultimate pressure)</p>
+                        </div>
+
+                        <h4>Leak Detection Methods</h4>
+                        <p>Various techniques exist for locating leaks, ranging from simple observation to sophisticated instrumentation:</p>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>How It Works</th>
+                                    <th>Sensitivity</th>
+                                    <th>Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Listen for Hissing</strong></td>
+                                    <td>Large leaks create audible sound as air rushes in</td>
+                                    <td>Low (>100 Torr)</td>
+                                    <td>Free</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Soap Bubble Test</strong></td>
+                                    <td>Apply soapy water to suspected areas; bubbles form at leaks</td>
+                                    <td>Low-Medium</td>
+                                    <td>Very Low</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Compressed Air Spray</strong></td>
+                                    <td>Spray air duster around fittings; watch for pressure spikes on gauge</td>
+                                    <td>Medium</td>
+                                    <td>Low ($5-10)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Section Isolation</strong></td>
+                                    <td>Close valves to isolate sections; identify which section leaks</td>
+                                    <td>Medium</td>
+                                    <td>Free</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Helium Leak Detection</strong></td>
+                                    <td>Spray helium at suspected areas; mass spectrometer detects helium entering system</td>
+                                    <td>Very High (10<sup>-12</sup> Torr&middot;L/s)</td>
+                                    <td>High ($10,000+)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="example-box">
+                            <h4>&#128269;Š Worked Example: Leak Rate Calculation</h4>
+                            <p>A vacuum chamber with volume V = 10 liters shows a pressure rise from 1&times;10<sup>-3</sup> to 5&times;10<sup>-3</sup> Torr over 20 seconds when isolated from the pump. Calculate the leak rate.</p>
+                            <div class="formula-box" style="font-size:1.1rem;">
+                                Q = V &times; (Î”P / Î”t)
+                            </div>
+                            <p><strong>Solution:</strong></p>
+                            <p>Q = 10 L &times; [(5&times;10<sup>-3</sup> - 1&times;10<sup>-3</sup>) Torr] / 20 s</p>
+                            <p>Q = 10 L &times; (4&times;10<sup>-3</sup> Torr) / 20 s</p>
+                            <p>Q = <strong>2&times;10<sup>-3</sup> Torr&middot;L/s</strong></p>
+                            <p style="margin-top:15px;">This is a significant leak rate that would prevent achieving high vacuum. For comparison, acceptable leak rates for high vacuum systems are typically &lt;10<sup>-9</sup> Torr&middot;L/s.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Common Vacuum System Problems</h3>
+                        
+                        <div class="diagram-container">
+                            <svg class="diagram-svg" viewBox="0 0 700 350" aria-label="Common vacuum system problems diagram">
+                                <!-- Center chamber -->
+                                <rect x="250" y="100" width="200" height="150" fill="#E3F2FD" stroke="#333" stroke-width="2" rx="10"/>
+                                <text x="350" y="180" text-anchor="middle" font-size="14" font-weight="bold">Vacuum Chamber</text>
+                                
+                                <!-- Real leak -->
+                                <circle cx="250" cy="130" r="8" fill="#F44336"/>
+                                <path d="M 180 100 Q 220 115 242 130" stroke="#F44336" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+                                <text x="150" y="85" font-size="11" fill="#F44336" font-weight="bold">Real Leak</text>
+                                <text x="120" y="100" font-size="10" fill="#666">(bad O-ring)</text>
+                                
+                                <!-- Virtual leak - trapped gas -->
+                                <circle cx="320" cy="200" r="12" fill="#FF9800" stroke="#333" stroke-width="1"/>
+                                <text x="320" y="204" text-anchor="middle" font-size="8" fill="white">gas</text>
+                                <text x="320" y="240" text-anchor="middle" font-size="11" fill="#FF9800" font-weight="bold">Virtual Leak</text>
+                                <text x="320" y="255" text-anchor="middle" font-size="10" fill="#666">(trapped gas)</text>
+                                
+                                <!-- Outgassing -->
+                                <rect x="370" y="180" width="60" height="50" fill="#9C27B0" opacity="0.3" stroke="#9C27B0" stroke-width="1"/>
+                                <text x="400" y="265" text-anchor="middle" font-size="11" fill="#9C27B0" font-weight="bold">Outgassing</text>
+                                <text x="400" y="280" text-anchor="middle" font-size="10" fill="#666">(material)</text>
+                                
+                                <!-- Back-streaming -->
+                                <rect x="325" y="290" width="50" height="40" fill="#2196F3" stroke="#333" stroke-width="1"/>
+                                <text x="350" y="315" text-anchor="middle" font-size="10" fill="white">Pump</text>
+                                <path d="M 350 290 L 350 250" stroke="#2196F3" stroke-width="2" stroke-dasharray="4,2"/>
+                                <text x="420" y="305" font-size="11" fill="#2196F3" font-weight="bold">Back-streaming</text>
+                                <text x="420" y="320" font-size="10" fill="#666">(oil vapor)</text>
+                                
+                                <!-- Particle contamination -->
+                                <circle cx="280" cy="150" r="3" fill="#795548"/>
+                                <circle cx="290" cy="160" r="2" fill="#795548"/>
+                                <circle cx="275" cy="165" r="2.5" fill="#795548"/>
+                                <text x="220" y="145" font-size="11" fill="#795548" font-weight="bold">Particles</text>
+                            </svg>
+                            <p class="diagram-caption">Figure 2.3: Common vacuum system problems including real leaks, virtual leaks, outgassing, back-streaming, and particle contamination</p>
+                        </div>
+
+                        <h4>Troubleshooting Decision Tree</h4>
+                        <div class="key-concept">
+                            <h4> Systematic Troubleshooting Approach</h4>
+                            <ol style="margin-left:25px;">
+                                <li><strong>Symptom:</strong> System won't pump below 100 Torr
+                                    <ul><li>&#8594; Check for large real leak (listen for hissing)</li>
+                                    <li>&#8594; Verify pump oil level and condition</li>
+                                    <li>&#8594; Check butterfly valve is fully open</li></ul>
+                                </li>
+                                <li><strong>Symptom:</strong> System reaches 100 mTorr but won't go lower
+                                    <ul><li>&#8594; Likely small real leak at fitting or O-ring</li>
+                                    <li>&#8594; Use compressed air spray test</li>
+                                    <li>&#8594; Check all O-rings for debris or damage</li></ul>
+                                </li>
+                                <li><strong>Symptom:</strong> Slow pump-down but reaches ultimate pressure
+                                    <ul><li>&#8594; Indicates virtual leak</li>
+                                    <li>&#8594; Check for moisture or contamination</li>
+                                    <li>&#8594; Allow longer pump-down time</li></ul>
+                                </li>
+                                <li><strong>Symptom:</strong> Pressure rises rapidly when pump isolated
+                                    <ul><li>&#8594; Real leak present</li>
+                                    <li>&#8594; Linear rise confirms real leak</li></ul>
+                                </li>
+                                <li><strong>Symptom:</strong> Pressure rises slowly, rate decreasing over time
+                                    <ul><li>&#8594; Virtual leak (outgassing)</li>
+                                    <li>&#8594; May need bakeout or longer pumping</li></ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Part 4: Vacuum System Components and O-Ring Care</div>
+                <div class="card-body">
+                    
+                    <div class="content-section">
+                        <h3>Essential Vacuum Components</h3>
+                        
+                        <div class="three-column">
+                            <div class="column-box">
+                                <h4 style="color:var(--primary-blue);"> Fittings (KF/QF)</h4>
+                                <p><strong>KF (Klein Flange)</strong> or <strong>QF (Quick Flange)</strong> fittings are the standard quick-connect system for rough and medium vacuum.</p>
+                                <ul style="margin-left:15px;margin-top:10px;">
+                                    <li>Centering ring holds O-ring</li>
+                                    <li>Clamp provides compression</li>
+                                    <li>Sizes: KF10, KF16, KF25, KF40, KF50</li>
+                                </ul>
+                            </div>
+                            <div class="column-box">
+                                <h4 style="color:var(--primary-blue);">&#129419; Valves</h4>
+                                <p>Control gas flow throughout the vacuum system.</p>
+                                <ul style="margin-left:15px;margin-top:10px;">
+                                    <li><strong>Butterfly valve:</strong> Main isolation</li>
+                                    <li><strong>Gate valve:</strong> High conductance</li>
+                                    <li><strong>Needle valve:</strong> Fine flow control</li>
+                                    <li><strong>Vent valve:</strong> Controlled air admission</li>
+                                </ul>
+                            </div>
+                            <div class="column-box">
+                                <h4 style="color:var(--primary-blue);">&#128269;Š Gauges</h4>
+                                <p>Measure pressure across different ranges.</p>
+                                <ul style="margin-left:15px;margin-top:10px;">
+                                    <li><strong>Convection:</strong> ATM to 10<sup>-3</sup> Torr</li>
+                                    <li><strong>Thermocouple:</strong> 1 to 10<sup>-3</sup> Torr</li>
+                                    <li><strong>Ion gauge:</strong> 10<sup>-3</sup> to 10<sup>-10</sup> Torr</li>
+                                    <li><strong>Capacitance:</strong> ATM to 10<sup>-5</sup> Torr</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h3>O-Ring Care and Handling</h3>
+                        <p>O-rings are the critical sealing elements in vacuum systems. Proper care is essential for leak-free operation.</p>
+
+                        <div class="safety-warning">
+                            <h4>&#9888; O-Ring Best Practices</h4>
+                            <ul style="margin-left:25px;">
+                                <li><strong>Never touch sealing surfaces with bare fingers</strong> &mdash; oils and salts contaminate</li>
+                                <li><strong>Inspect before each use</strong> &mdash; look for cuts, cracks, or flat spots</li>
+                                <li><strong>Keep clean</strong> &mdash; a single hair can cause a leak</li>
+                                <li><strong>Apply thin layer of vacuum grease</strong> &mdash; helps sealing and extends life</li>
+                                <li><strong>Store properly</strong> &mdash; keep away from sunlight, ozone, and chemicals</li>
+                                <li><strong>Replace regularly</strong> &mdash; O-rings degrade over time even with proper care</li>
+                            </ul>
+                        </div>
+
+                        <div class="example-box">
+                            <h4>  O-Ring Maintenance Procedure</h4>
+                            <ol style="margin-left:25px;">
+                                <li>Remove O-ring from fitting using lint-free wipes</li>
+                                <li>Inspect for visible damage (cuts, nicks, flat spots, discoloration)</li>
+                                <li>Clean with isopropyl alcohol if needed, allow to dry completely</li>
+                                <li>Apply thin film of appropriate vacuum grease (e.g., Apiezon L)</li>
+                                <li>Roll between gloved fingers to distribute grease evenly</li>
+                                <li>Seat O-ring in groove, ensuring no twists</li>
+                                <li>Clean mating surfaces before assembly</li>
+                            </ol>
+                        </div>
+
+                        <h4>Gas Ballast Function</h4>
+                        <p>Many rotary vane pumps include a <span class="tooltip-term" tabindex="0">gas ballast<span class="tooltip-content">A valve that admits a small amount of atmospheric air into the pump's compression chamber. This prevents condensation of vapors (especially water) inside the pump, protecting the oil.</span></span> valve. Understanding its purpose is important:</p>
+                        
+                        <div class="two-column">
+                            <div class="column-box" style="background:#E8F5E9;">
+                                <h4 style="color:var(--success-green);">Gas Ballast CLOSED</h4>
+                                <ul style="margin-left:20px;">
+                                    <li>Achieves lowest ultimate pressure</li>
+                                    <li>Normal operating position</li>
+                                    <li>Use for dry, clean processes</li>
+                                </ul>
+                            </div>
+                            <div class="column-box" style="background:#FFF3E0;">
+                                <h4 style="color:var(--warning-orange);">Gas Ballast OPEN</h4>
+                                <ul style="margin-left:20px;">
+                                    <li>Prevents water condensation in pump</li>
+                                    <li>Higher ultimate pressure</li>
+                                    <li>Use when pumping wet chambers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="discussion-questions">
+                        <h4> Discussion Questions</h4>
+                        <ol>
+                            <li>Why can't a turbomolecular pump start pumping from atmospheric pressure? What would happen if you tried?</li>
+                            <li>A technician notices the pump-down curve levels off at 50 mTorr instead of reaching the expected 5 mTorr base pressure. What type of leak is most likely, and what would you check first?</li>
+                            <li>Why do diffusion pumps cause more back-streaming contamination than turbomolecular pumps? What applications would still prefer diffusion pumps despite this?</li>
+                            <li>Explain why water vapor is particularly problematic for vacuum systems. How does this relate to virtual leaks?</li>
+                            <li>An engineer claims that using a more powerful pump will solve a leak problem. Is this correct? Why or why not?</li>
+                            <li>Why is helium used for leak detection instead of other gases?</li>
+                            <li>How would you determine if a slow pump-down is due to a virtual leak versus an undersized pump?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPERIMENT TAB -->
+        <div id="experiment" class="tab-content">
+            <div class="card">
+                <div class="card-header">Hands-On Experiment: KJL Vacuum Trainer Assembly</div>
+                <div class="card-body">
+                    
+                    <div class="safety-warning">
+                        <h4>&#9888; Safety Precautions</h4>
+                        <ul style="margin-left:25px;">
+                            <li><strong>Eye protection required</strong> at all times when working with vacuum systems</li>
+                            <li><strong>Handle vacuum oil carefully</strong> &mdash; avoid skin contact and ingestion</li>
+                            <li><strong>Never vent rapidly</strong> &mdash; always use controlled venting to prevent gauge damage</li>
+                            <li><strong>Secure all connections</strong> before energizing pump</li>
+                            <li><strong>Keep hands clear</strong> of moving parts and pinch points</li>
+                            <li><strong>Report any unusual sounds or smells</strong> to instructor immediately</li>
+                        </ul>
+                    </div>
+
+                    <h3>Required Materials</h3>
+                    <ul style="margin-left:25px;">
+                        <li>Kurt J. Lesker (KJL) Low-Cost Vacuum Trainer kit</li>
+                        <li>Vacuum pump oil (if not pre-filled)</li>
+                        <li>Allen key set</li>
+                        <li>Adjustable wrench</li>
+                        <li>Lint-free wipes</li>
+                        <li>Vacuum grease (Apiezon or equivalent)</li>
+                        <li>Can of compressed air (for leak testing)</li>
+                        <li>Safety glasses</li>
+                        <li>Nitrile gloves</li>
+                    </ul>
+
+                    <h3>Part A: Pump Preparation</h3>
+                    <ol class="procedure-steps">
+                        <li class="procedure-step">
+                            <div class="step-title">Fill the Pump with Oil (if required)</div>
+                            <p>Using an Allen key, open the oil fill port on top of the rotary vane pump. Slowly pour vacuum oil until the level reaches the upper mark on the sight glass. Do not overfill&mdash;oil expansion during operation could cause leaks.</p>
+                            <div class="key-concept" style="margin-top:15px;">
+                                <h4> Why Oil Matters</h4>
+                                <p>The oil in a rotary vane pump serves three critical functions: sealing the gaps between vanes and housing, lubricating moving parts, and carrying heat away from compression zones.</p>
+                            </div>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Assemble the Pump Stand</div>
+                            <p>Attach the four feet to the base plate corners using the provided screws. Ensure the hex keyhole side faces upward. Tighten foot nuts securely to prevent wobbling during operation.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Mount the Pump</div>
+                            <p>Place the pump onto the base with mounting holes aligned. Insert screws from below, add washers, and secure with nuts. Verify the pump is stable and level.</p>
+                        </li>
+                    </ol>
+
+                    <h3>Part B: Vacuum System Assembly</h3>
+                    <ol class="procedure-steps">
+                        <li class="procedure-step">
+                            <div class="step-title">Attach the Butterfly Valve</div>
+                            <p>Connect the butterfly valve to the centermost pump exhaust port. Use the O-ring with centering basket (basket facing down into the port). Use the shiny QF fittings for pump connections to ensure best seal.</p>
+                            <p style="margin-top:10px;"><strong>Valve position indicator:</strong> Line parallel to fittings = OPEN. Line perpendicular = CLOSED.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Install the 4-Way or 6-Way Cross</div>
+                            <p>Attach the cross fitting to the top of the butterfly valve. If using a 6-way, install blank flanges on unused ports (left and rear). Verify O-rings are properly seated and free of debris.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Attach the Vent Valve</div>
+                            <p>Connect the vent valve to the appropriate port on the cross. This valve will be used for controlled air admission when venting the system.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Install the Baffle and Gauge Line</div>
+                            <p>Attach a corner piece to the pump exhaust. Connect the baffle with the KJL label facing the connection point. Install the straight section and corner piece leading to the gauge mount.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Mount the Vacuum Gauge</div>
+                            <p>Attach the vacuum gauge to the upward-facing corner piece. Ensure the gauge is oriented for easy reading.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Install the Baseplate and Bell Jar</div>
+                            <p>Attach the baseplate to the top port of the cross. Place the bell jar on the baseplate, ensuring the rubber O-ring seats properly in the circular groove. There should be no visible gaps.</p>
+                        </li>
+                    </ol>
+
+                    <div class="checklist">
+                        <h4>&#10003; Pre-Operation Checklist</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1">
+                            <label for="check1">Pump oil at proper level</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2">
+                            <label for="check2">All fittings hand-tight plus 1/4 turn</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3">
+                            <label for="check3">O-rings inspected and properly seated</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4">
+                            <label for="check4">Bell jar seated with no visible gaps</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check5">
+                            <label for="check5">Vent valve CLOSED</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check6">
+                            <label for="check6">Butterfly valve OPEN</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check7">
+                            <label for="check7">Gas ballast CLOSED (unless pumping moisture)</label>
+                        </div>
+                    </div>
+
+                    <h3>Part C: System Operation</h3>
+                    <ol class="procedure-steps">
+                        <li class="procedure-step">
+                            <div class="step-title">Start the Pump</div>
+                            <p>Turn on the vacuum pump using the power switch. The pump should start immediately with a smooth, consistent sound. Listen for any unusual noises that might indicate problems.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Monitor Pump-Down</div>
+                            <p>Observe the vacuum gauge as pressure decreases. Record pressure readings at 30-second intervals. Note the time to reach various milestones (100 Torr, 10 Torr, 1 Torr, 100 mTorr).</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Determine Base Pressure</div>
+                            <p>Allow the system to pump until pressure stabilizes (no change for 60 seconds). Record this "base pressure." For a well-assembled system, expect 0.01-20 mTorr depending on cleanliness and assembly quality.</p>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Perform Rate-of-Rise Test</div>
+                            <p>Close the butterfly valve to isolate the chamber from the pump. Record pressure every 10 seconds for 2 minutes. The rate of pressure rise indicates leak quality:</p>
+                            <ul style="margin-left:20px;margin-top:10px;">
+                                <li><strong>&lt;1 mTorr/min:</strong> Excellent seal</li>
+                                <li><strong>1-10 mTorr/min:</strong> Acceptable for rough vacuum</li>
+                                <li><strong>&gt;10 mTorr/min:</strong> Leak present, troubleshooting needed</li>
+                            </ul>
+                        </li>
+                        <li class="procedure-step">
+                            <div class="step-title">Vent the System</div>
+                            <p>With butterfly valve closed, slowly open the vent valve. Allow pressure to rise gradually&mdash;<strong>rapid venting can damage the gauge!</strong> Once at atmospheric pressure, the bell jar can be removed.</p>
+                        </li>
+                    </ol>
+
+                    <h3>Part D: Troubleshooting Exercise</h3>
+                    <div class="key-concept">
+                        <h4> Induced Leak Exercise</h4>
+                        <p>After establishing base pressure, your instructor may ask you to deliberately create a leak to practice troubleshooting:</p>
+                        <ol style="margin-left:25px;margin-top:10px;">
+                            <li>Vent the system and remove the bell jar</li>
+                            <li>Place a single human hair diagonally across the baseplate O-ring (on the outer portion, not crossing the chamber opening)</li>
+                            <li>Replace the bell jar and pump down</li>
+                            <li>Note the new "base pressure"&mdash;it should be 3-5 mTorr higher than before</li>
+                            <li>Use compressed air spray around the O-ring to locate the leak</li>
+                            <li>Remove the hair and verify the system returns to original base pressure</li>
+                        </ol>
+                    </div>
+
+                    <h3>Lab Report Questions</h3>
+                    <ol style="margin-left:25px;">
+                        <li>Did the system achieve the expected base pressure on first assembly? If not, what problems did you encounter and how were they resolved?</li>
+                        <li>Describe the methods you used to locate leaks in the assembled system.</li>
+                        <li>Research and describe at least two applications where vacuum systems are essential in nanotechnology or semiconductor manufacturing.</li>
+                        <li>What type of pump was used in the KJL training system? Explain its operating principle.</li>
+                        <li>What was your system's base pressure? What factors could influence this value?</li>
+                        <li>Were there any virtual leaks in your system? What might have caused them?</li>
+                        <li>Draw a labeled diagram of your assembled vacuum system, showing all valves and connection points.</li>
+                        <li>Research the proper care routine for O-rings. Why is this maintenance important?</li>
+                        <li>Why must the vacuum chamber be dry and free of water vapor?</li>
+                        <li>What creates the seal in the rotary vane pump?</li>
+                    </ol>
+
+                    <div class="industry-note">
+                        <h4>&#127891; Supplemental Activity: Observing Virtual Leaks</h4>
+                        <p>Place a small piece of cardboard with several drops of white glue inside the bell jar. Pump down the system and observe:</p>
+                        <ul style="margin-left:25px;">
+                            <li>How do the glue puddles behave as pressure decreases?</li>
+                            <li>How does the pressure change during this observation?</li>
+                            <li>How does this relate to the concept of virtual leaks and outgassing?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULATION TAB -->
+        <div id="simulation" class="tab-content">
+            <div class="card">
+                <div class="card-header">Interactive Simulation: Vacuum System Pump-Down</div>
+                <div class="card-body">
+                    <p>This simulation demonstrates vacuum pump-down behavior and allows you to explore how different conditions affect system performance. Observe how leaks impact the pump-down curve and ultimate pressure.</p>
+                    
+                    <div class="simulation-container">
+                        <canvas id="vacuumCanvas" class="simulation-canvas" aria-label="Interactive vacuum system simulation showing pump-down curves"></canvas>
+                        <div class="simulation-controls">
+                            <button class="sim-btn" id="startPump">Start Pump</button>
+                            <button class="sim-btn" id="stopPump">Stop Pump</button>
+                            <button class="sim-btn" id="addLeak" style="background:var(--error-red);">Add Real Leak</button>
+                            <button class="sim-btn" id="addVirtual" style="background:var(--warning-orange);">Add Virtual Leak</button>
+                            <button class="sim-btn" id="resetSim">Reset</button>
+                        </div>
+                        <div class="simulation-controls" style="margin-top:20px;">
+                            <div class="slider-container">
+                                <label for="pumpSpeed">Pump Speed:</label>
+                                <input type="range" id="pumpSpeed" min="20" max="100" value="60" aria-label="Adjust pump speed">
+                                <span class="slider-value" id="pumpSpeedValue">60%</span>
+                            </div>
+                            <div class="slider-container">
+                                <label for="chamberSize">Chamber Vol:</label>
+                                <input type="range" id="chamberSize" min="1" max="20" value="10" aria-label="Adjust chamber volume">
+                                <span class="slider-value" id="chamberSizeValue">10 L</span>
+                            </div>
+                        </div>
+                        <div style="text-align:center;margin-top:20px;">
+                            <p style="font-size:1.2rem;">
+                                <strong>Current Pressure:</strong> 
+                                <span id="pressureDisplay" style="color:var(--accent-teal);font-size:1.5rem;font-family:monospace;">760.0 Torr</span>
+                            </p>
+                            <p style="margin-top:10px;">
+                                <strong>Status:</strong> 
+                                <span id="statusDisplay" style="color:var(--secondary-blue);">System at atmosphere</span>
+                            </p>
+                            <p style="margin-top:10px;">
+                                <strong>Active Issues:</strong> 
+                                <span id="issuesDisplay" style="color:var(--success-green);">None</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4> Simulation Guide</h4>
+                        <ul style="margin-left:20px;">
+                            <li><strong>Start Pump:</strong> Begins evacuating the chamber; watch the pressure drop on the graph</li>
+                            <li><strong>Stop Pump:</strong> Isolates the chamber; observe if pressure rises (indicates leak)</li>
+                            <li><strong>Add Real Leak:</strong> Simulates a physical leak; pressure will plateau above normal base pressure</li>
+                            <li><strong>Add Virtual Leak:</strong> Simulates outgassing; slows pump-down but doesn't prevent reaching base pressure</li>
+                            <li><strong>Pump Speed:</strong> Higher speed = faster pump-down (larger/more powerful pump)</li>
+                            <li><strong>Chamber Volume:</strong> Larger volume = longer pump-down time</li>
+                        </ul>
+                    </div>
+
+                    <div class="discussion-questions">
+                        <h4> Simulation Exploration Questions</h4>
+                        <ol>
+                            <li>How does the pump-down curve change when you add a real leak? What shape does it take?</li>
+                            <li>Compare the pump-down curves with real vs. virtual leaks. How are they different?</li>
+                            <li>Stop the pump after reaching base pressure with no leaks. What happens to the pressure? Why?</li>
+                            <li>How does chamber volume affect pump-down time? Is the relationship linear?</li>
+                            <li>Try different combinations of pump speed and leak conditions. What configuration gives the fastest pump-down to lowest pressure?</li>
+                            <li>With a real leak active, can you ever reach the normal base pressure regardless of pump speed? Why or why not?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <h3 style="margin-bottom:25px;color:var(--primary-blue);">&#128269; Lab 2 Knowledge Check</h3>
+                <p style="margin-bottom:25px;">Test your understanding of vacuum technology fundamentals. Select the best answer for each question.</p>
+                
+                <div class="quiz-question" data-correct="b">
+                    <p class="question-text">1. What is the PRIMARY reason vacuum environments are essential for thin-film deposition in semiconductor manufacturing?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q1" value="a"> Vacuum makes materials easier to heat</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="b"> Extended mean free path allows atoms to travel directly to the substrate without collisions</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="c"> Vacuum chambers are easier to clean</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="d"> Lower pressure reduces electrical resistance</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="c">
+                    <p class="question-text">2. A vacuum system reaches a base pressure of 50 mTorr but cannot go lower, and the pump-down curve shows a distinct plateau. This MOST likely indicates:</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q2" value="a"> The pump needs more oil</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="b"> A virtual leak from outgassing</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="c"> A real leak in the system</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="d"> The gauge is malfunctioning</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="d">
+                    <p class="question-text">3. Which pump type can be catastrophically damaged if exposed to atmospheric pressure while operating at full speed?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q3" value="a"> Rotary vane pump</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="b"> Diffusion pump</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="c"> Scroll pump</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="d"> Turbomolecular pump</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="a">
+                    <p class="question-text">4. Oil back-streaming is a significant concern with which pump type?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q4" value="a"> Rotary vane pump</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="b"> Scroll pump</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="c"> Turbomolecular pump</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="d"> Cryopump</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="b">
+                    <p class="question-text">5. High vacuum (10<sup>-</sup><sup>3</sup> to 10<sup>-</sup><sup>9</sup> Torr) is typically achieved using which pump combination?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q5" value="a"> Two rotary vane pumps in series</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="b"> A roughing pump backing a turbomolecular pump</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="c"> A turbomolecular pump alone</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="d"> A scroll pump with a cold trap</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="c">
+                    <p class="question-text">6. A virtual leak differs from a real leak because:</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q6" value="a"> It causes a faster pressure rise</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="b"> It can only be detected with helium</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="c"> The gas source is internal to the chamber, not external atmosphere</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="d"> It permanently damages the pump</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="d">
+                    <p class="question-text">7. What is the purpose of the gas ballast valve on a rotary vane pump?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q7" value="a"> To increase pumping speed</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="b"> To allow the pump to start from atmosphere</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="c"> To reduce back-streaming</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="d"> To prevent condensation of vapors inside the pump</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="a">
+                    <p class="question-text">8. When performing a rate-of-rise test (pump isolated from chamber), a linear pressure increase over time indicates:</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q8" value="a"> A real leak is present</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="b"> A virtual leak from outgassing</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="c"> The pump is working correctly</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="d"> The gauge needs calibration</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="b">
+                    <p class="question-text">9. At 10<sup>-6</sup> Torr, the approximate mean free path of air molecules at room temperature is:</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q9" value="a"> 5 centimeters</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="b"> 50 meters</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="c"> 68 nanometers</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="d"> 5 kilometers</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="c">
+                    <p class="question-text">10. Which of the following is NOT a recommended practice for O-ring care?</p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q10" value="a"> Inspect for cuts and cracks before each use</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="b"> Apply a thin layer of vacuum grease</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="c"> Handle with bare fingers to feel for defects</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="d"> Store away from sunlight and ozone</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="sim-btn" onclick="checkQuiz()" style="margin-top:25px;">Submit Answers</button>
+                <button class="sim-btn" onclick="resetQuiz()" style="margin-top:25px;background:var(--medium-gray);">Reset Quiz</button>
+                <div class="quiz-score" id="quizScore" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Lab Completion and Navigation -->
+        <div class="nav-footer">
+            <a href="lab1.html">&#8592; Back to Lab 1</a>
+            <button class="sim-btn" onclick="markLabComplete()" id="completeBtn">&#10003; Mark Lab 2 Complete</button>
+            <a href="lab3.html">Continue to Lab 3 &#8594;</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Low-Cost Nanotechnology Lab Manual</strong> | Lab 2: Vacuum Assembly &amp; Troubleshooting</p>
+            <p>Developed through NSF ATE DUE 2301137 | Penn State University</p>
+            <p style="margin-top:15px;opacity:0.8;">Authors: Treylor E. Shirley, M.S. &bull; Zachary R. Gray, PhD &bull; Amy Xin, PhD</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== TOOLTIP POSITIONING =====
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.tooltip-term').forEach(term => {
+                const tooltip = term.querySelector('.tooltip-content');
+                if (!tooltip) return;
+                
+                term.addEventListener('mouseenter', function() {
+                    const rect = term.getBoundingClientRect();
+                    const vw = window.innerWidth;
+                    let top = rect.top - 10;
+                    let left = rect.left + rect.width / 2;
+                    const tw = 320;
+                    
+                    if (left - tw/2 < 10) left = tw/2 + 10;
+                    else if (left + tw/2 > vw - 10) left = vw - tw/2 - 10;
+                    
+                    if (rect.top < 220) {
+                        top = rect.bottom + 10;
+                        tooltip.style.transform = 'translateX(-50%)';
+                    } else {
+                        top = rect.top - 10;
+                        tooltip.style.transform = 'translateX(-50%) translateY(-100%)';
+                    }
+                    
+                    tooltip.style.top = top + 'px';
+                    tooltip.style.left = left + 'px';
+                });
+            });
+        });
+
+        // ===== TAB NAVIGATION =====
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ===== VACUUM SIMULATION =====
+        const canvas = document.getElementById('vacuumCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 700;
+        canvas.height = 450;
+        
+        let pressure = 760; // Torr
+        let pumpRunning = false;
+        let pumpSpeed = 60;
+        let chamberVolume = 10;
+        let hasRealLeak = false;
+        let hasVirtualLeak = false;
+        let dataPoints = [];
+        let animationTime = 0;
+        let basePressure = 0.01; // mTorr target
+        
+        function updateDisplay() {
+            let pressureStr;
+            if (pressure >= 1) {
+                pressureStr = pressure.toFixed(1) + ' Torr';
+            } else if (pressure >= 0.001) {
+                pressureStr = (pressure * 1000).toFixed(1) + ' mTorr';
+            } else {
+                pressureStr = pressure.toExponential(2) + ' Torr';
+            }
+            document.getElementById('pressureDisplay').textContent = pressureStr;
+            
+            let status = pumpRunning ? 'Pumping...' : 'Pump stopped';
+            if (pressure <= 0.020 && !hasRealLeak) status = 'Base pressure reached';
+            document.getElementById('statusDisplay').textContent = status;
+            
+            let issues = [];
+            if (hasRealLeak) issues.push('Real Leak');
+            if (hasVirtualLeak) issues.push('Virtual Leak');
+            document.getElementById('issuesDisplay').textContent = issues.length ? issues.join(', ') : 'None';
+            document.getElementById('issuesDisplay').style.color = issues.length ? 'var(--error-red)' : 'var(--success-green)';
+        }
+        
+        function draw() {
+            // Clear canvas
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw graph area
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(70, 30, 580, 350);
+            
+            // Draw grid lines
+            ctx.strokeStyle = '#DDD';
+            ctx.lineWidth = 1;
+            for (let i = 1; i < 7; i++) {
+                ctx.beginPath();
+                ctx.moveTo(70, 30 + i * 50);
+                ctx.lineTo(650, 30 + i * 50);
+                ctx.stroke();
+            }
+            
+            // Y-axis labels (log scale)
+            ctx.fillStyle = '#333';
+            ctx.font = '11px Georgia';
+            ctx.textAlign = 'right';
+            const pressureLabels = ['760', '100', '10', '1', '0.1', '0.01', '0.001'];
+            pressureLabels.forEach((label, i) => {
+                ctx.fillText(label + ' Torr', 65, 35 + i * 50);
+            });
+            
+            // X-axis label
+            ctx.textAlign = 'center';
+            ctx.fillText('Time (seconds)', 360, 410);
+            
+            // Y-axis label
+            ctx.save();
+            ctx.translate(20, 200);
+            ctx.rotate(-Math.PI/2);
+            ctx.fillText('Pressure (log scale)', 0, 0);
+            ctx.restore();
+            
+            // Draw data points
+            if (dataPoints.length > 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#009999';
+                ctx.lineWidth = 3;
+                
+                for (let i = 0; i < dataPoints.length; i++) {
+                    const x = 70 + (i / Math.max(dataPoints.length - 1, 1)) * 580;
+                    const logP = Math.log10(Math.max(dataPoints[i], 0.0001));
+                    const y = 30 + ((Math.log10(760) - logP) / (Math.log10(760) - Math.log10(0.001))) * 350;
+                    
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+            
+            // Draw current pressure indicator
+            const currentX = 70 + (dataPoints.length > 0 ? ((dataPoints.length - 1) / Math.max(dataPoints.length - 1, 1)) * 580 : 0);
+            const logPCurrent = Math.log10(Math.max(pressure, 0.0001));
+            const currentY = 30 + ((Math.log10(760) - logPCurrent) / (Math.log10(760) - Math.log10(0.001))) * 350;
+            
+            ctx.beginPath();
+            ctx.arc(Math.min(currentX, 645), Math.max(Math.min(currentY, 375), 35), 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#009999';
+            ctx.fill();
+            
+            // Draw pump status indicator
+            ctx.fillStyle = pumpRunning ? '#4CAF50' : '#F44336';
+            ctx.beginPath();
+            ctx.arc(100, 60, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Georgia';
+            ctx.textAlign = 'left';
+            ctx.fillText(pumpRunning ? 'PUMP ON' : 'PUMP OFF', 115, 65);
+            
+            // Draw leak indicators
+            if (hasRealLeak) {
+                ctx.fillStyle = '#F44336';
+                ctx.fillText('&#9888; Real Leak Active', 250, 65);
+            }
+            if (hasVirtualLeak) {
+                ctx.fillStyle = '#FF9800';
+                ctx.fillText('&#9888; Virtual Leak Active', hasRealLeak ? 420 : 250, 65);
+            }
+        }
+        
+        function simulate() {
+            if (pumpRunning) {
+                // Pump-down physics (simplified)
+                const pumpDownRate = (pumpSpeed / 100) * 0.15 / chamberVolume;
+                
+                // Calculate effective base pressure based on leaks
+                let effectiveBase = 0.001;
+                if (hasRealLeak) effectiveBase = Math.max(effectiveBase, 0.05);
+                if (hasVirtualLeak) effectiveBase = Math.max(effectiveBase, 0.005);
+                
+                // Exponential pump-down toward base pressure
+                if (pressure > effectiveBase) {
+                    const diff = pressure - effectiveBase;
+                    pressure -= diff * pumpDownRate;
+                    
+                    // Virtual leak slows down pump-down
+                    if (hasVirtualLeak && pressure < 1) {
+                        pressure += 0.001 * Math.exp(-animationTime / 500);
+                    }
+                }
+            } else {
+                // Pump stopped - pressure rises if there are leaks
+                if (hasRealLeak) {
+                    pressure += 0.1; // Linear rise for real leak
+                }
+                if (hasVirtualLeak) {
+                    pressure += 0.01 * Math.exp(-animationTime / 200); // Decreasing rise for virtual
+                }
+            }
+            
+            // Clamp pressure
+            pressure = Math.min(Math.max(pressure, 0.0001), 760);
+            
+            // Record data point
+            if (dataPoints.length < 600) {
+                dataPoints.push(pressure);
+            }
+            
+            animationTime++;
+            updateDisplay();
+            draw();
+            requestAnimationFrame(simulate);
+        }
+        
+        // Control event listeners
+        document.getElementById('startPump').addEventListener('click', () => {
+            pumpRunning = true;
+        });
+        
+        document.getElementById('stopPump').addEventListener('click', () => {
+            pumpRunning = false;
+        });
+        
+        document.getElementById('addLeak').addEventListener('click', () => {
+            hasRealLeak = !hasRealLeak;
+            document.getElementById('addLeak').textContent = hasRealLeak ? 'Remove Real Leak' : 'Add Real Leak';
+        });
+        
+        document.getElementById('addVirtual').addEventListener('click', () => {
+            hasVirtualLeak = !hasVirtualLeak;
+            document.getElementById('addVirtual').textContent = hasVirtualLeak ? 'Remove Virtual Leak' : 'Add Virtual Leak';
+        });
+        
+        document.getElementById('resetSim').addEventListener('click', () => {
+            pressure = 760;
+            pumpRunning = false;
+            hasRealLeak = false;
+            hasVirtualLeak = false;
+            dataPoints = [];
+            animationTime = 0;
+            document.getElementById('addLeak').textContent = 'Add Real Leak';
+            document.getElementById('addVirtual').textContent = 'Add Virtual Leak';
+        });
+        
+        document.getElementById('pumpSpeed').addEventListener('input', function(e) {
+            pumpSpeed = parseInt(e.target.value);
+            document.getElementById('pumpSpeedValue').textContent = pumpSpeed + '%';
+        });
+        
+        document.getElementById('chamberSize').addEventListener('input', function(e) {
+            chamberVolume = parseInt(e.target.value);
+            document.getElementById('chamberSizeValue').textContent = chamberVolume + ' L';
+        });
+        
+        // Initialize simulation
+        draw();
+        simulate();
+
+        // ===== QUIZ FUNCTIONALITY =====
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let correct = 0;
+            const total = questions.length;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.dataset.correct;
+                const selected = q.querySelector(`input[name="q${index + 1}"]:checked`);
+                const feedback = q.querySelector('.quiz-feedback');
+                const options = q.querySelectorAll('.quiz-option');
+                
+                options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+
+                if (selected) {
+                    const selectedOption = selected.closest('.quiz-option');
+                    if (selected.value === correctAnswer) {
+                        correct++;
+                        selectedOption.classList.add('correct');
+                        feedback.textContent = '&#10003; Correct!';
+                        feedback.className = 'quiz-feedback show correct';
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedback.textContent = '&#10007; Incorrect. The correct answer is highlighted above.';
+                        feedback.className = 'quiz-feedback show incorrect';
+                    }
+                } else {
+                    feedback.textContent = 'Please select an answer.';
+                    feedback.className = 'quiz-feedback show incorrect';
+                }
+            });
+
+            const percentage = Math.round((correct / total) * 100);
+            const scoreDiv = document.getElementById('quizScore');
+            scoreDiv.innerHTML = `
+                <h3>Your Score: ${correct}/${total} (${percentage}%)</h3>
+                <p style="margin-top:10px;">${percentage >= 80 ? ' Excellent work! You have a solid understanding of vacuum technology.' : percentage >= 60 ? ' Good effort! Review the lecture content and try again.' : '&#128218; Keep studying! Review the lecture content thoroughly before retaking the quiz.'}</p>
+            `;
+            scoreDiv.style.display = 'block';
+
+            // Store quiz score
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            labProgress.lab2Quiz = percentage;
+            localStorage.setItem('labProgress', JSON.stringify(labProgress));
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-question').forEach(q => {
+                q.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct', 'incorrect'));
+                q.querySelector('.quiz-feedback').className = 'quiz-feedback';
+            });
+            document.getElementById('quizScore').style.display = 'none';
+        }
+
+        // ===== LAB COMPLETION =====
+        function markLabComplete() {
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            labProgress.lab2 = true;
+            localStorage.setItem('labProgress', JSON.stringify(labProgress));
+            
+            const btn = document.getElementById('completeBtn');
+            btn.textContent = '&#10003; Lab 2 Completed!';
+            btn.style.background = '#009933';
+            btn.disabled = true;
+        }
+
+        // Check if already completed
+        document.addEventListener('DOMContentLoaded', () => {
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            if (labProgress.lab2) {
+                const btn = document.getElementById('completeBtn');
+                btn.textContent = '&#10003; Lab 2 Completed!';
+                btn.style.background = '#009933';
+            }
+        });
+    </script>
+</body>
+</html>

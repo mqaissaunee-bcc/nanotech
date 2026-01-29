@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 8: Pattern Transfer | Low-Cost Nanotechnology</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--primary-blue:#003366;--secondary-blue:#336699;--accent-teal:#009999;--accent-gold:#CC9900;--light-gray:#F0F0F0;--medium-gray:#CCCCCC;--dark-gray:#333333;--white:#FFFFFF;--success-green:#009933;--warning-orange:#FF6600;--error-red:#CC0000;--highlight-yellow:#FFFF99;--purple:#9C27B0;--light-purple:#F3E5F5;--transfer-green:#2E7D32;--transfer-light:#E8F5E9}
+        body{font-family:Georgia,'Times New Roman',serif;line-height:1.8;color:var(--dark-gray);background:var(--light-gray)}
+        .skip-link{position:absolute;top:-100px;left:0;background:var(--primary-blue);color:var(--white);padding:10px 20px;z-index:10000;text-decoration:none}
+        .skip-link:focus{top:0}
+        header{background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));color:var(--white);padding:20px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 6px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+        .logo-section{display:flex;align-items:center;gap:15px}
+        .logo-icon{width:50px;height:50px;background:var(--accent-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:var(--primary-blue)}
+        .site-title{font-size:1.3rem;font-weight:bold}
+        .site-subtitle{font-size:0.85rem;opacity:0.9}
+        .nav-buttons{display:flex;gap:10px;flex-wrap:wrap}
+        .nav-btn{background:rgba(255,255,255,0.15);color:var(--white);border:2px solid rgba(255,255,255,0.3);padding:8px 16px;border-radius:25px;text-decoration:none;font-size:0.9rem;transition:all 0.3s}
+        .nav-btn:hover{background:var(--accent-gold);color:var(--primary-blue);border-color:var(--accent-gold)}
+        main{max-width:1200px;margin:0 auto;padding:30px 20px}
+        .lab-header{background:linear-gradient(135deg,var(--transfer-green),var(--accent-teal));color:var(--white);padding:40px;border-radius:12px;margin-bottom:30px}
+        .lab-header h1{font-size:2.2rem;margin-bottom:10px}
+        .lab-meta{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:0.95rem}
+        .lab-meta span{background:rgba(255,255,255,0.2);padding:8px 15px;border-radius:20px}
+        .learning-objectives{background:var(--transfer-light);padding:25px;border-radius:10px;margin-bottom:30px;border-left:5px solid var(--transfer-green)}
+        .learning-objectives h3{color:var(--primary-blue);margin-bottom:15px;font-size:1.3rem}
+        .learning-objectives ul{margin-left:25px}
+        .learning-objectives li{margin-bottom:10px}
+        .tabs{border-bottom:3px solid var(--medium-gray);margin-bottom:25px;display:flex;flex-wrap:wrap;gap:5px}
+        .tab-btn{background:var(--light-gray);border:none;padding:15px 25px;cursor:pointer;font-size:1rem;transition:all 0.3s;border-radius:10px 10px 0 0;font-weight:500}
+        .tab-btn:hover{background:var(--medium-gray)}
+        .tab-btn.active{background:var(--transfer-green);color:var(--white)}
+        .tab-content{display:none;animation:fadeIn 0.4s ease}
+        .tab-content.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .card{background:var(--white);border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,0.1);margin-bottom:25px;overflow:hidden}
+        .card-header{background:var(--primary-blue);color:var(--white);padding:18px 25px;font-size:1.2rem;font-weight:bold}
+        .card-header.transfer-header{background:var(--transfer-green)}
+        .card-body{padding:30px}
+        .content-section{margin-bottom:30px}
+        .content-section h3{color:var(--primary-blue);font-size:1.4rem;margin:30px 0 15px;padding-bottom:10px;border-bottom:3px solid var(--accent-teal)}
+        .content-section h4{color:var(--secondary-blue);font-size:1.15rem;margin:25px 0 12px}
+        .content-section p{margin-bottom:15px}
+        .key-concept{background:linear-gradient(135deg,var(--transfer-light),#F0FFF0);border-left:5px solid var(--transfer-green);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .key-concept h4{margin-top:0;color:var(--primary-blue);font-size:1.1rem}
+        .example-box{background:#E8F5E9;border-left:5px solid var(--success-green);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .example-box h4{color:var(--success-green);margin-top:0;font-size:1.1rem}
+        .industry-note{background:var(--light-purple);border-left:5px solid var(--purple);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .industry-note h4{color:var(--purple);margin-top:0;font-size:1.1rem}
+        .safety-warning{background:#FFF3CD;border-left:5px solid var(--warning-orange);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .safety-warning h4{color:var(--warning-orange);margin-top:0;font-size:1.1rem}
+        .safety-critical{background:#FFEBEE;border-left:5px solid var(--error-red);padding:25px;margin:25px 0;border-radius:0 10px 10px 0}
+        .safety-critical h4{color:var(--error-red);margin-top:0;font-size:1.1rem}
+        .formula-box{background:var(--highlight-yellow);padding:25px;border-radius:10px;text-align:center;font-size:1.3rem;font-family:'Courier New',monospace;margin:25px 0}
+        .two-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin:25px 0}
+        .three-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:25px 0}
+        .column-box{background:var(--white);padding:25px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .data-table{width:100%;border-collapse:collapse;margin:25px 0;font-size:0.95rem}
+        .data-table th,.data-table td{padding:14px 16px;text-align:left;border:1px solid var(--medium-gray)}
+        .data-table th{background:var(--primary-blue);color:var(--white);font-weight:600}
+        .data-table tr:nth-child(even){background:var(--light-gray)}
+        .data-table tr:hover{background:var(--highlight-yellow)}
+        .procedure-steps{counter-reset:step-counter;list-style:none;margin:25px 0}
+        .procedure-step{position:relative;padding-left:70px;margin-bottom:30px;min-height:55px}
+        .procedure-step::before{counter-increment:step-counter;content:counter(step-counter);position:absolute;left:0;top:0;width:50px;height:50px;background:var(--transfer-green);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.3rem}
+        .step-title{font-weight:bold;color:var(--primary-blue);margin-bottom:10px;font-size:1.05rem}
+        .step-note{background:var(--light-gray);padding:12px 15px;border-radius:8px;margin-top:10px;font-size:0.95rem}
+        .discussion-questions{background:#FFF8E1;padding:25px;border-radius:10px;margin:25px 0}
+        .discussion-questions h4{color:var(--warning-orange);margin-bottom:15px;font-size:1.1rem}
+        .discussion-questions ol{margin-left:25px}
+        .discussion-questions li{margin-bottom:12px}
+        .simulation-container{background:var(--light-gray);border-radius:10px;padding:25px;margin:25px 0}
+        .simulation-canvas{background:var(--white);border:3px solid var(--medium-gray);border-radius:8px;width:100%;max-width:800px;height:500px;margin:0 auto 25px;display:block}
+        .simulation-controls{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;align-items:center}
+        .sim-btn{background:var(--transfer-green);color:var(--white);border:none;padding:14px 28px;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:600;transition:all 0.3s}
+        .sim-btn:hover{background:var(--secondary-blue);transform:translateY(-2px)}
+        .sim-btn:disabled{background:var(--medium-gray);cursor:not-allowed;transform:none}
+        .slider-container{display:flex;align-items:center;gap:12px}
+        .slider-container label{font-weight:600;min-width:100px}
+        .slider-container input[type="range"]{width:140px;cursor:pointer}
+        .slider-value{background:var(--primary-blue);color:var(--white);padding:8px 14px;border-radius:6px;min-width:60px;text-align:center;font-weight:600}
+        .quiz-container{background:var(--white);border-radius:10px;padding:30px;box-shadow:0 3px 15px rgba(0,0,0,0.1)}
+        .quiz-question{margin-bottom:30px;padding-bottom:25px;border-bottom:2px solid var(--light-gray)}
+        .question-text{font-weight:bold;margin-bottom:18px;color:var(--primary-blue);font-size:1.05rem}
+        .quiz-options{display:flex;flex-direction:column;gap:12px}
+        .quiz-option{display:flex;align-items:center;gap:12px;padding:15px 18px;background:var(--light-gray);border-radius:8px;cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+        .quiz-option:hover{background:var(--highlight-yellow);border-color:var(--accent-gold)}
+        .quiz-option.correct{background:#C8E6C9;border-color:var(--success-green)}
+        .quiz-option.incorrect{background:#FFCDD2;border-color:var(--error-red)}
+        .quiz-option input[type="radio"]{width:22px;height:22px;cursor:pointer}
+        .quiz-feedback{margin-top:15px;padding:15px;border-radius:8px;display:none}
+        .quiz-feedback.show{display:block}
+        .quiz-feedback.correct{background:#C8E6C9;border-left:4px solid var(--success-green)}
+        .quiz-feedback.incorrect{background:#FFCDD2;border-left:4px solid var(--error-red)}
+        .quiz-score{text-align:center;padding:25px;background:var(--primary-blue);color:var(--white);border-radius:10px;margin-top:25px;display:none}
+        .tooltip-term{border-bottom:2px dotted var(--accent-teal);cursor:help;position:relative;color:var(--secondary-blue);font-weight:600}
+        .nav-footer{background:var(--white);padding:25px;border-radius:10px;margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;box-shadow:0 3px 15px rgba(0,0,0,0.1)}
+        .nav-footer a{display:inline-flex;align-items:center;gap:8px;padding:12px 25px;background:var(--transfer-green);color:var(--white);text-decoration:none;border-radius:8px;font-weight:600;transition:all 0.3s}
+        .nav-footer a:hover{background:var(--secondary-blue)}
+        footer{background:var(--dark-gray);color:var(--white);padding:40px 20px;margin-top:50px}
+        .footer-content{max-width:1200px;margin:0 auto;text-align:center}
+        .footer-content p{margin-bottom:10px;font-size:0.95rem}
+        .diagram-container{background:var(--white);border:2px solid var(--medium-gray);border-radius:10px;padding:20px;margin:25px 0;text-align:center}
+        .diagram-svg{max-width:100%;height:auto}
+        .process-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:25px 0;padding:20px;background:var(--white);border-radius:10px}
+        .flow-step{background:var(--transfer-light);border:2px solid var(--transfer-green);padding:15px 20px;border-radius:8px;text-align:center;min-width:120px}
+        .flow-step.active{background:var(--transfer-green);color:var(--white)}
+        .flow-arrow{font-size:1.5rem;color:var(--transfer-green)}
+        .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:25px 0}
+        .comparison-card{border-radius:10px;padding:25px;border:3px solid}
+        .comparison-card.positive{background:#E8F5E9;border-color:var(--success-green)}
+        .comparison-card.negative{background:#FFF3E0;border-color:var(--warning-orange)}
+        .comparison-card h4{margin-bottom:15px;font-size:1.2rem}
+        .comparison-card.positive h4{color:var(--success-green)}
+        .comparison-card.negative h4{color:var(--warning-orange)}
+        .comparison-card ul{margin-left:20px}
+        .comparison-card li{margin-bottom:8px}
+        .materials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;margin:20px 0}
+        .material-item{background:var(--light-gray);padding:15px;border-radius:8px;display:flex;align-items:center;gap:10px}
+        .material-icon{font-size:1.5rem}
+        .calc-container{background:var(--transfer-light);padding:25px;border-radius:10px;margin:25px 0}
+        .calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:20px}
+        .calc-group{display:flex;flex-direction:column;gap:8px}
+        .calc-group label{font-weight:600;color:var(--primary-blue)}
+        .calc-group input,.calc-group select{padding:12px;border:2px solid var(--medium-gray);border-radius:6px;font-size:1rem}
+        .calc-group input:focus,.calc-group select:focus{border-color:var(--transfer-green);outline:none}
+        .calc-result{background:var(--white);padding:20px;border-radius:8px;text-align:center;font-size:1.2rem;font-weight:bold;color:var(--primary-blue)}
+        .timeline{position:relative;padding:20px 0;margin:25px 0}
+        .timeline::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:4px;background:var(--transfer-green)}
+        .timeline-item{position:relative;padding-left:70px;margin-bottom:30px}
+        .timeline-item::before{content:attr(data-step);position:absolute;left:10px;width:40px;height:40px;background:var(--transfer-green);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+        .timeline-content{background:var(--white);padding:20px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+        .defect-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:25px 0}
+        .defect-card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+        .defect-image{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+        .defect-info{padding:20px}
+        .defect-info h5{color:var(--error-red);margin-bottom:10px}
+        @media(max-width:768px){
+            .header-content{flex-direction:column;text-align:center}
+            .lab-header h1{font-size:1.8rem}
+            .comparison-grid{grid-template-columns:1fr}
+            .tabs{flex-direction:column}
+            .tab-btn{border-radius:8px}
+            .process-flow{flex-direction:column}
+            .timeline::before{left:20px}
+            .timeline-item{padding-left:50px}
+            .timeline-item::before{left:0;width:35px;height:35px;font-size:0.9rem}
+        }
+        a:focus,button:focus{outline:3px solid var(--accent-gold);outline-offset:2px}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon" aria-hidden="true">LCN</div>
+                <div>
+                    <div class="site-title">Low-Cost Nanotechnology Lab Manual</div>
+                    <div class="site-subtitle">Lab 8: Pattern Transfer</div>
+                </div>
+            </div>
+            <nav class="nav-buttons" aria-label="Main navigation">
+                <a href="index.html" class="nav-btn">&#127968; Home</a>
+                <a href="lab7.html" class="nav-btn">&#8592; Lab 7</a>
+                <a href="lab9.html" class="nav-btn">Lab 9 &#8594;</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="lab-header">
+            <h1>Lab 8: Pattern Transfer</h1>
+            <p>Master the complete integration of photolithography and etching to transfer intricate patterns from masks to substrates&mdash;the cornerstone process that enables modern microelectronics and nanotechnology manufacturing.</p>
+            <div class="lab-meta">
+                <span>&#9201; Duration: 3-4 Hours</span>
+                <span> Cleanroom Recommended</span>
+                <span>&#9879; Chemistry Lab Required</span>
+                <span>&#128269;Š Difficulty: Intermediate-Advanced</span>
+            </div>
+        </div>
+
+        <div class="learning-objectives">
+            <h3>&#127919; Learning Objectives</h3>
+            <p>Upon completing this lab, you will be able to:</p>
+            <ul>
+                <li>Explain the complete <strong>pattern transfer process</strong> from photomask design to final etched features</li>
+                <li>Understand the critical relationship between <strong>photolithography</strong> and <strong>etching</strong> in microfabrication</li>
+                <li>Differentiate between <strong>additive</strong> and <strong>subtractive</strong> pattern transfer methods</li>
+                <li>Calculate <strong>critical dimensions (CD)</strong>, <strong>bias</strong>, and <strong>process windows</strong> for pattern transfer</li>
+                <li>Identify and troubleshoot common <strong>pattern transfer defects</strong></li>
+                <li>Perform a hands-on pattern transfer experiment using UV lithography and wet etching</li>
+                <li>Evaluate pattern transfer <strong>fidelity</strong> and <strong>dimensional accuracy</strong></li>
+                <li>Apply quality control metrics to assess pattern transfer success</li>
+            </ul>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs" role="tablist" aria-label="Lab sections">
+            <button class="tab-btn active" onclick="showTab('lecture')" role="tab" aria-selected="true" aria-controls="lecture">&#128214; Lecture</button>
+            <button class="tab-btn" onclick="showTab('theory')" role="tab" aria-selected="false" aria-controls="theory"> Theory Deep Dive</button>
+            <button class="tab-btn" onclick="showTab('simulation')" role="tab" aria-selected="false" aria-controls="simulation"> Interactive Simulation</button>
+            <button class="tab-btn" onclick="showTab('procedure')" role="tab" aria-selected="false" aria-controls="procedure">&#129514; Lab Procedure</button>
+            <button class="tab-btn" onclick="showTab('quiz')" role="tab" aria-selected="false" aria-controls="quiz">&#10003; Knowledge Check</button>
+        </div>
+
+        <!-- LECTURE TAB -->
+        <div id="lecture" class="tab-content active" role="tabpanel">
+            <div class="card">
+                <div class="card-header transfer-header">Introduction to Pattern Transfer</div>
+                <div class="card-body">
+                    <div class="content-section">
+                        <p><strong>Pattern transfer</strong> is the fundamental process that transforms a design concept into physical features on a substrate. It represents the critical bridge between the abstract world of circuit design and the tangible reality of functioning microelectronic devices. Every integrated circuit, MEMS device, and nanoscale sensor relies on precise pattern transfer to create the intricate structures that define their functionality.</p>
+
+                        <div class="key-concept">
+                            <h4> What is Pattern Transfer?</h4>
+                            <p>Pattern transfer is the complete process of replicating geometric features from a master template (photomask) into a target material (substrate). This involves two main stages:</p>
+                            <ol style="margin-left:25px;margin-top:10px;">
+                                <li><strong>Lithography:</strong> Defining the pattern in a light-sensitive resist layer</li>
+                                <li><strong>Etching or Deposition:</strong> Transferring that resist pattern into the underlying material</li>
+                            </ol>
+                        </div>
+
+                        <h3>The Pattern Transfer Process Flow</h3>
+                        
+                        <div class="process-flow">
+                            <div class="flow-step">Design/CAD</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Photomask</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Coat Resist</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Expose</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Develop</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Etch/Deposit</div>
+                            <span class="flow-arrow">&#8594;</span>
+                            <div class="flow-step">Strip Resist</div>
+                        </div>
+
+                        <h4>Historical Context</h4>
+                        <p>Pattern transfer techniques have evolved dramatically since the invention of the integrated circuit in 1958. Early photolithography used contact printing with feature sizes of ~25 Î¼m. Today's advanced EUV lithography achieves features below 7 nm&mdash;a reduction of over 3,500 times! This progression, closely following Moore's Law, has been enabled by continuous improvements in pattern transfer technology.</p>
+
+                        <div class="industry-note">
+                            <h4>&#127981; Industry Insight: The Economics of Pattern Transfer</h4>
+                            <p>A single advanced logic chip may require over <strong>100 pattern transfer steps</strong>, with lithography accounting for approximately 35% of total wafer processing costs. Each pattern transfer layer must align precisely with previous layers&mdash;often within 1-2 nanometers&mdash;making this one of the most demanding processes in all of manufacturing.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Types of Pattern Transfer</h3>
+                        
+                        <p>Pattern transfer methods are broadly classified into two categories based on how material is manipulated:</p>
+
+                        <div class="comparison-grid">
+                            <div class="comparison-card positive">
+                                <h4>Subtractive Pattern Transfer</h4>
+                                <p><strong>Definition:</strong> Material is selectively removed from areas not protected by resist</p>
+                                <ul>
+                                    <li>Start with uniform film on substrate</li>
+                                    <li>Pattern resist to protect desired features</li>
+                                    <li>Etch away exposed material</li>
+                                    <li>Strip resist to reveal pattern</li>
+                                </ul>
+                                <p style="margin-top:15px;"><strong>Examples:</strong> Metal etching, oxide patterning, silicon structuring</p>
+                            </div>
+                            <div class="comparison-card negative">
+                                <h4>Additive Pattern Transfer (Lift-off)</h4>
+                                <p><strong>Definition:</strong> Material is deposited only in open resist areas</p>
+                                <ul>
+                                    <li>Pattern resist before deposition</li>
+                                    <li>Deposit material over entire surface</li>
+                                    <li>Dissolve resist (lifts off unwanted material)</li>
+                                    <li>Patterned features remain</li>
+                                </ul>
+                                <p style="margin-top:15px;"><strong>Examples:</strong> Metal contacts, gold electrodes, thin film patterns</p>
+                            </div>
+                        </div>
+
+                        <!-- Visual Diagram: Subtractive vs Additive -->
+                        <div class="diagram-container">
+                            <h4 style="margin-bottom:15px;">Subtractive vs. Additive Pattern Transfer Comparison</h4>
+                            <svg class="diagram-svg" viewBox="0 0 800 400" aria-label="Diagram comparing subtractive and additive pattern transfer processes">
+                                <!-- Subtractive Process -->
+                                <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="16" fill="#003366">Subtractive Process</text>
+                                
+                                <!-- Step 1: Film on substrate -->
+                                <rect x="50" y="50" width="100" height="20" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="50" y="70" width="100" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="100" y="120" text-anchor="middle" font-size="11" fill="#333">1. Film on substrate</text>
+                                
+                                <!-- Step 2: Resist patterned -->
+                                <rect x="170" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="220" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="270" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="170" y="55" width="130" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="170" y="70" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="235" y="120" text-anchor="middle" font-size="11" fill="#333">2. Resist patterned</text>
+                                
+                                <!-- Step 3: Etch -->
+                                <rect x="320" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="370" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="420" y="45" width="30" height="10" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="320" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="370" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="420" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="320" y="70" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="385" y="120" text-anchor="middle" font-size="11" fill="#333">3. Etch exposed areas</text>
+                                
+                                <!-- Step 4: Strip resist -->
+                                <rect x="470" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="520" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="570" y="55" width="30" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="470" y="70" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="535" y="120" text-anchor="middle" font-size="11" fill="#333">4. Strip resist</text>
+
+                                <!-- Arrow -->
+                                <text x="155" y="80" font-size="20" fill="#009933">&#8594;</text>
+                                <text x="305" y="80" font-size="20" fill="#009933">&#8594;</text>
+                                <text x="455" y="80" font-size="20" fill="#009933">&#8594;</text>
+
+                                <!-- Additive Process -->
+                                <text x="200" y="180" text-anchor="middle" font-weight="bold" font-size="16" fill="#003366">Additive Process (Lift-off)</text>
+                                
+                                <!-- Step 1: Substrate -->
+                                <rect x="50" y="220" width="100" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="100" y="270" text-anchor="middle" font-size="11" fill="#333">1. Clean substrate</text>
+                                
+                                <!-- Step 2: Resist patterned -->
+                                <rect x="170" y="200" width="30" height="20" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="220" y="200" width="30" height="20" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="270" y="200" width="30" height="20" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="170" y="220" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="235" y="270" text-anchor="middle" font-size="11" fill="#333">2. Resist patterned first</text>
+                                
+                                <!-- Step 3: Deposit -->
+                                <rect x="320" y="195" width="130" height="10" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="320" y="205" width="30" height="15" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="370" y="205" width="30" height="15" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="420" y="205" width="30" height="15" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <rect x="350" y="205" width="20" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="400" y="205" width="20" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="320" y="220" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="385" y="270" text-anchor="middle" font-size="11" fill="#333">3. Deposit over all</text>
+                                
+                                <!-- Step 4: Lift-off -->
+                                <rect x="500" y="205" width="20" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="550" y="205" width="20" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <rect x="470" y="220" width="130" height="30" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="535" y="270" text-anchor="middle" font-size="11" fill="#333">4. Lift-off resist</text>
+
+                                <!-- Arrow -->
+                                <text x="155" y="230" font-size="20" fill="#009933">&#8594;</text>
+                                <text x="305" y="230" font-size="20" fill="#009933">&#8594;</text>
+                                <text x="455" y="230" font-size="20" fill="#009933">&#8594;</text>
+
+                                <!-- Legend -->
+                                <rect x="50" y="320" width="20" height="15" fill="#336699" stroke="#333" stroke-width="1"/>
+                                <text x="80" y="332" font-size="12" fill="#333">Substrate</text>
+                                <rect x="170" y="320" width="20" height="15" fill="#CC9900" stroke="#333" stroke-width="1"/>
+                                <text x="200" y="332" font-size="12" fill="#333">Target Material (Metal/Film)</text>
+                                <rect x="370" y="320" width="20" height="15" fill="#CC0000" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="332" font-size="12" fill="#333">Photoresist</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Critical Parameters in Pattern Transfer</h3>
+                        
+                        <p>Successful pattern transfer requires precise control over numerous interdependent parameters. Understanding these relationships is essential for process optimization.</p>
+
+                        <table class="data-table" aria-label="Critical Pattern Transfer Parameters">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Definition</th>
+                                    <th>Typical Range</th>
+                                    <th>Impact on Quality</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Critical Dimension (CD)</strong></td>
+                                    <td>Smallest feature size that defines device performance</td>
+                                    <td>50 nm - 50 Î¼m (this lab)</td>
+                                    <td>Device functionality, yield</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CD Uniformity</strong></td>
+                                    <td>Variation in CD across the substrate</td>
+                                    <td>&#177;5-10% of CD</td>
+                                    <td>Device-to-device consistency</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Overlay Accuracy</strong></td>
+                                    <td>Alignment precision between pattern layers</td>
+                                    <td>< 1/3 of CD</td>
+                                    <td>Multi-layer device function</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pattern Fidelity</strong></td>
+                                    <td>How accurately the final pattern matches the design</td>
+                                    <td>> 95% accuracy</td>
+                                    <td>Design intent preservation</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sidewall Angle</strong></td>
+                                    <td>Angle of etched feature walls from vertical</td>
+                                    <td>85-90&#176; (anisotropic)</td>
+                                    <td>Pattern profile, density</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Etch Bias</strong></td>
+                                    <td>Difference between mask CD and final etched CD</td>
+                                    <td>0-50 nm typical</td>
+                                    <td>Final feature dimensions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="formula-box">
+                            <strong>Pattern Transfer Fidelity:</strong><br>
+                            Fidelity (%) = (CD<sub>final</sub> / CD<sub>mask</sub>) &times; 100<br><br>
+                            <strong>Total CD Bias:</strong><br>
+                            CD<sub>bias</sub> = CD<sub>resist</sub> - CD<sub>mask</sub> + Etch Bias
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>The Role of Photoresist in Pattern Transfer</h3>
+
+                        <p>Photoresist serves as the sacrificial masking layer that protects underlying materials during etching. The choice between positive and negative resist significantly impacts the pattern transfer process.</p>
+
+                        <div class="two-column">
+                            <div class="column-box">
+                                <h4 style="color:#009933;">Positive Resist</h4>
+                                <p><strong>Mechanism:</strong> Exposed areas become soluble and are removed during development</p>
+                                <ul style="margin-left:20px;margin-top:10px;">
+                                    <li>Light breaks down photosensitive compound</li>
+                                    <li>Creates pattern identical to dark mask areas</li>
+                                    <li>Better resolution (smaller features)</li>
+                                    <li>Most common in semiconductor fab</li>
+                                </ul>
+                                <p style="margin-top:15px;"><em>Best for: High-resolution patterns, fine lines</em></p>
+                            </div>
+                            <div class="column-box">
+                                <h4 style="color:#FF6600;">Negative Resist</h4>
+                                <p><strong>Mechanism:</strong> Exposed areas cross-link and become insoluble</p>
+                                <ul style="margin-left:20px;margin-top:10px;">
+                                    <li>Light causes polymerization/hardening</li>
+                                    <li>Creates pattern inverse of dark mask areas</li>
+                                    <li>Higher etch resistance</li>
+                                    <li>Better for thick features, lift-off</li>
+                                </ul>
+                                <p style="margin-top:15px;"><em>Best for: Lift-off processes, thick patterns</em></p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <h4>&#128269; Worked Example: Choosing the Right Resist</h4>
+                            <p><strong>Scenario:</strong> You need to create 10 Î¼m wide copper traces on a circuit board using wet etching.</p>
+                            <p><strong>Analysis:</strong></p>
+                            <ul style="margin-left:25px;">
+                                <li>Wet etching is isotropic &#8594; expect undercut</li>
+                                <li>Need resist that can withstand chemical etchant</li>
+                                <li>10 Î¼m features are relatively large</li>
+                                <li>Subtractive process (etching copper away)</li>
+                            </ul>
+                            <p><strong>Recommendation:</strong> Positive resist is appropriate here. Use a mask with transparent 10 Î¼m lines. Exposed resist will wash away, leaving resist protecting the copper traces. During wet etching, account for ~5-10 Î¼m undercut on each side by starting with slightly wider mask features (~15-20 Î¼m).</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Pattern Transfer Defects</h3>
+                        
+                        <p>Understanding common defects helps diagnose process problems and improve yield. Defects can originate from any stage of the pattern transfer process.</p>
+
+                        <div class="defect-gallery">
+                            <div class="defect-card">
+                                <div class="defect-image" style="background:#FFE0E0;"></div>
+                                <div class="defect-info">
+                                    <h5>Undercut / Undercutting</h5>
+                                    <p>Material removed beneath the resist edge during isotropic etching. Causes features to be narrower than designed.</p>
+                                    <p><strong>Cause:</strong> Wet etching, excessive etch time</p>
+                                    <p><strong>Solution:</strong> Use anisotropic etch, reduce time, bias mask</p>
+                                </div>
+                            </div>
+                            <div class="defect-card">
+                                <div class="defect-image" style="background:#E0E0FF;">&#128269;</div>
+                                <div class="defect-info">
+                                    <h5>Resist Lifting</h5>
+                                    <p>Photoresist detaches from substrate during etching, allowing etchant to attack protected areas.</p>
+                                    <p><strong>Cause:</strong> Poor adhesion, contamination, aggressive etchant</p>
+                                    <p><strong>Solution:</strong> Surface prep, adhesion promoter (HMDS), hard bake</p>
+                                </div>
+                            </div>
+                            <div class="defect-card">
+                                <div class="defect-image" style="background:#FFFDE0;">&#9888;</div>
+                                <div class="defect-info">
+                                    <h5>Incomplete Etching</h5>
+                                    <p>Target material not fully removed in intended areas, leaving residue or thin film.</p>
+                                    <p><strong>Cause:</strong> Under-etching, exhausted etchant, contamination</p>
+                                    <p><strong>Solution:</strong> Increase etch time, refresh etchant, endpoint detection</p>
+                                </div>
+                            </div>
+                            <div class="defect-card">
+                                <div class="defect-image" style="background:#E0FFE0;">&#127775;</div>
+                                <div class="defect-info">
+                                    <h5>Pattern Distortion</h5>
+                                    <p>Features deviate from intended shape&mdash;rounded corners, narrowed lines, or warped geometry.</p>
+                                    <p><strong>Cause:</strong> Exposure issues, developer problems, thermal stress</p>
+                                    <p><strong>Solution:</strong> Optimize exposure dose, temperature control, proper develop</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="safety-warning">
+                            <h4>&#9888; Process Control is Safety</h4>
+                            <p>Defective pattern transfer can lead to device failures that may not be apparent until much later. In critical applications (medical devices, automotive, aerospace), pattern transfer defects can have serious safety implications. Always follow established process specifications and quality control procedures.</p>
+                        </div>
+                    </div>
+
+                    <div class="discussion-questions">
+                        <h4> Discussion Questions</h4>
+                        <ol>
+                            <li>Why is pattern transfer considered the "bottleneck" of Moore's Law scaling? What fundamental limits exist?</li>
+                            <li>Compare the advantages of subtractive vs. additive pattern transfer. When would you choose each method?</li>
+                            <li>How does the choice of wet vs. dry etching affect the pattern transfer process and final feature quality?</li>
+                            <li>If your CD uniformity is &#177;15% but your target is &#177;5%, what process parameters would you investigate first?</li>
+                            <li>Explain how undercut compensation works. Why might you intentionally design a mask with larger features than your target CD?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEORY DEEP DIVE TAB -->
+        <div id="theory" class="tab-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header transfer-header">Mathematical Foundations of Pattern Transfer</div>
+                <div class="card-body">
+                    <div class="content-section">
+                        <h3>Resolution Limits in Lithography</h3>
+                        
+                        <p>The fundamental resolution of optical lithography is governed by the Rayleigh criterion, which describes the minimum resolvable feature size based on the wavelength of light and the optical system.</p>
+
+                        <div class="formula-box">
+                            <strong>Rayleigh Resolution Equation:</strong><br><br>
+                            R = k<sub>1</sub> &times; (&#955; / NA)<br><br>
+                            Where:<br>
+                            R = minimum resolvable feature (resolution)<br>
+                            k<sub>1</sub> = process factor (0.25 - 0.8, typically ~0.5)<br>
+                            &#955; = exposure wavelength<br>
+                            NA = numerical aperture of optical system
+                        </div>
+
+                        <div class="example-box">
+                            <h4>&#128269; Worked Example: Calculating Resolution Limit</h4>
+                            <p><strong>Given:</strong></p>
+                            <ul style="margin-left:25px;">
+                                <li>UV exposure wavelength: &#955; = 365 nm (i-line)</li>
+                                <li>Numerical aperture: NA = 0.6</li>
+                                <li>Process factor: k<sub>1</sub> = 0.5</li>
+                            </ul>
+                            <p><strong>Calculate minimum resolvable feature:</strong></p>
+                            <p style="font-family:monospace;background:#f0f0f0;padding:15px;margin:15px 0;border-radius:5px;">
+                                R = k<sub>1</sub> &times; (&#955; / NA)<br>
+                                R = 0.5 &times; (365 nm / 0.6)<br>
+                                R = 0.5 &times; 608.3 nm<br>
+                                <strong>R &#8776; 304 nm</strong>
+                            </p>
+                            <p><strong>Interpretation:</strong> With i-line lithography at this NA, features smaller than ~304 nm cannot be reliably resolved. For our low-cost experiments using ~400 nm UV LEDs, practical resolution is typically 1-5 Î¼m.</p>
+                        </div>
+
+                        <h4>Depth of Focus (DOF)</h4>
+                        <p>Equally important is the depth of focus&mdash;the range over which the image remains in acceptable focus. This is critical for substrates with topography.</p>
+
+                        <div class="formula-box">
+                            <strong>Depth of Focus:</strong><br><br>
+                            DOF = k<sub>2</sub> &times; (&#955; / NA<sup>2</sup>)<br><br>
+                            Where k<sub>2</sub> is typically ~0.5
+                        </div>
+
+                        <div class="key-concept">
+                            <h4> The Resolution-DOF Trade-off</h4>
+                            <p>Notice that increasing NA improves resolution (smaller features) but decreases DOF. This fundamental trade-off is one of the key challenges in lithography:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li>Higher NA &#8594; Better resolution, but less tolerance for substrate height variation</li>
+                                <li>Lower NA &#8594; Larger DOF, but worse resolution</li>
+                            </ul>
+                            <p style="margin-top:10px;">For the low-cost setups in this course with significant substrate variability, we often sacrifice some resolution to maintain adequate DOF.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Etch Bias and Dimensional Control</h3>
+
+                        <p>The final CD of an etched feature differs from the mask CD due to cumulative bias effects from both lithography and etching.</p>
+
+                        <div class="formula-box">
+                            <strong>Total CD Calculation:</strong><br><br>
+                            CD<sub>final</sub> = CD<sub>mask</sub> + Litho Bias + Etch Bias<br><br>
+                            <strong>For isotropic wet etching:</strong><br>
+                            Etch Bias = -2 &times; (Undercut) = -2 &times; (Etch Rate &times; Time)
+                        </div>
+
+                        <table class="data-table" aria-label="Typical Etch Bias Values">
+                            <thead>
+                                <tr>
+                                    <th>Etch Process</th>
+                                    <th>Material</th>
+                                    <th>Typical Bias</th>
+                                    <th>Profile</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Wet etch (isotropic)</td>
+                                    <td>Copper</td>
+                                    <td>-0.5 to -2 &times; film thickness</td>
+                                    <td>Undercut, rounded</td>
+                                </tr>
+                                <tr>
+                                    <td>Wet etch (isotropic)</td>
+                                    <td>Aluminum</td>
+                                    <td>-0.3 to -1 &times; film thickness</td>
+                                    <td>Undercut</td>
+                                </tr>
+                                <tr>
+                                    <td>RIE (anisotropic)</td>
+                                    <td>Silicon</td>
+                                    <td>&#177;10-50 nm</td>
+                                    <td>Vertical sidewalls</td>
+                                </tr>
+                                <tr>
+                                    <td>RIE (anisotropic)</td>
+                                    <td>SiO<sub>2</sub></td>
+                                    <td>&#177;5-30 nm</td>
+                                    <td>Near-vertical</td>
+                                </tr>
+                                <tr>
+                                    <td>Wet etch (anisotropic)</td>
+                                    <td>Silicon (KOH)</td>
+                                    <td>Crystallographic dependent</td>
+                                    <td>54.7&#176; sidewalls</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="example-box">
+                            <h4>&#128269; Worked Example: Mask Compensation for Wet Etching</h4>
+                            <p><strong>Design Requirement:</strong> Create 100 Î¼m wide copper traces</p>
+                            <p><strong>Process Conditions:</strong></p>
+                            <ul style="margin-left:25px;">
+                                <li>Copper thickness: 35 Î¼m</li>
+                                <li>Etch method: FeCl<sub>3</sub> wet etch (isotropic)</li>
+                                <li>Expected undercut: 1:1 ratio (undercut = film thickness)</li>
+                            </ul>
+                            <p><strong>Calculation:</strong></p>
+                            <p style="font-family:monospace;background:#f0f0f0;padding:15px;margin:15px 0;border-radius:5px;">
+                                Total undercut = 2 &times; 35 Î¼m = 70 Î¼m<br>
+                                (undercut occurs on both sides of the feature)<br><br>
+                                Required mask CD = Target CD + Total undercut<br>
+                                Required mask CD = 100 Î¼m + 70 Î¼m<br>
+                                <strong>Required mask CD = 170 Î¼m</strong>
+                            </p>
+                            <p><strong>Verification:</strong> Starting with 170 Î¼m mask openings, after etching with 35 Î¼m undercut per side, the final copper trace will be 170 - 70 = 100 Î¼m wide.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Process Window Analysis</h3>
+
+                        <p>A <strong>process window</strong> defines the range of process parameters that yield acceptable results. It's typically visualized as a multidimensional space where all CDs and profiles meet specifications.</p>
+
+                        <div class="diagram-container">
+                            <h4 style="margin-bottom:15px;">Lithography Process Window (Focus-Exposure Matrix)</h4>
+                            <svg class="diagram-svg" viewBox="0 0 600 400" aria-label="Focus-Exposure process window diagram">
+                                <!-- Axes -->
+                                <line x1="80" y1="320" x2="550" y2="320" stroke="#333" stroke-width="2"/>
+                                <line x1="80" y1="320" x2="80" y2="50" stroke="#333" stroke-width="2"/>
+                                
+                                <!-- Axis labels -->
+                                <text x="315" y="360" text-anchor="middle" font-size="14" fill="#333" font-weight="bold">Focus Position (Î¼m)</text>
+                                <text x="30" y="185" text-anchor="middle" font-size="14" fill="#333" font-weight="bold" transform="rotate(-90, 30, 185)">Exposure Dose (mJ/cm<sup>2</sup>)</text>
+                                
+                                <!-- Axis ticks -->
+                                <text x="80" y="340" text-anchor="middle" font-size="11" fill="#333">-3</text>
+                                <text x="175" y="340" text-anchor="middle" font-size="11" fill="#333">-2</text>
+                                <text x="270" y="340" text-anchor="middle" font-size="11" fill="#333">-1</text>
+                                <text x="365" y="340" text-anchor="middle" font-size="11" fill="#333">0</text>
+                                <text x="460" y="340" text-anchor="middle" font-size="11" fill="#333">+1</text>
+                                <text x="550" y="340" text-anchor="middle" font-size="11" fill="#333">+2</text>
+                                
+                                <text x="70" y="290" text-anchor="end" font-size="11" fill="#333">50</text>
+                                <text x="70" y="230" text-anchor="end" font-size="11" fill="#333">100</text>
+                                <text x="70" y="170" text-anchor="end" font-size="11" fill="#333">150</text>
+                                <text x="70" y="110" text-anchor="end" font-size="11" fill="#333">200</text>
+                                
+                                <!-- Process Window (green region) -->
+                                <ellipse cx="340" cy="170" rx="120" ry="80" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+                                
+                                <!-- Inner optimal zone -->
+                                <ellipse cx="340" cy="170" rx="60" ry="40" fill="#81C784" stroke="#1B5E20" stroke-width="2"/>
+                                
+                                <!-- Center point -->
+                                <circle cx="340" cy="170" r="5" fill="#1B5E20"/>
+                                
+                                <!-- Annotations -->
+                                <text x="340" y="165" text-anchor="middle" font-size="12" fill="#1B5E20" font-weight="bold">Optimal</text>
+                                <text x="340" y="180" text-anchor="middle" font-size="11" fill="#1B5E20">Operating Point</text>
+                                
+                                <!-- Outside regions -->
+                                <text x="130" y="100" text-anchor="middle" font-size="11" fill="#CC0000">Underexposed</text>
+                                <text x="130" y="115" text-anchor="middle" font-size="10" fill="#666">(Resist residue)</text>
+                                
+                                <text x="520" y="100" text-anchor="middle" font-size="11" fill="#CC0000">Overexposed</text>
+                                <text x="520" y="115" text-anchor="middle" font-size="10" fill="#666">(CD loss)</text>
+                                
+                                <text x="340" y="300" text-anchor="middle" font-size="11" fill="#CC0000">Out of Focus</text>
+                                <text x="340" y="315" text-anchor="middle" font-size="10" fill="#666">(Pattern blur)</text>
+                                
+                                <!-- Legend -->
+                                <rect x="420" y="50" width="15" height="15" fill="#81C784" stroke="#1B5E20" stroke-width="1"/>
+                                <text x="440" y="62" font-size="11" fill="#333">Optimal range</text>
+                                <rect x="420" y="70" width="15" height="15" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1"/>
+                                <text x="440" y="82" font-size="11" fill="#333">Acceptable range</text>
+                            </svg>
+                        </div>
+
+                        <div class="key-concept">
+                            <h4> Process Window Margin</h4>
+                            <p>A robust process has a large process window, providing margin for normal variations in equipment and materials. The <strong>process latitude</strong> quantifies this:</p>
+                            <p style="font-family:monospace;margin-top:10px;">
+                                Exposure Latitude (EL) = (E<sub>max</sub> - E<sub>min</sub>) / E<sub>nominal</sub> &times; 100%
+                            </p>
+                            <p style="margin-top:10px;">Industry target: EL > 10% for manufacturing robustness</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Selectivity and Etch Stop</h3>
+
+                        <p><strong>Selectivity</strong> is the ratio of etch rates between different materials&mdash;a critical parameter for controlled pattern transfer.</p>
+
+                        <div class="formula-box">
+                            <strong>Etch Selectivity:</strong><br><br>
+                            S = (Etch Rate of Target Material) / (Etch Rate of Mask or Stop Layer)<br><br>
+                            Higher selectivity &#8594; Better pattern transfer with less mask erosion
+                        </div>
+
+                        <table class="data-table" aria-label="Common Selectivity Values">
+                            <thead>
+                                <tr>
+                                    <th>Etch System</th>
+                                    <th>Target Material</th>
+                                    <th>Mask/Stop Material</th>
+                                    <th>Selectivity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>FeCl<sub>3</sub> wet etch</td>
+                                    <td>Copper</td>
+                                    <td>Photoresist</td>
+                                    <td>> 50:1</td>
+                                </tr>
+                                <tr>
+                                    <td>HF wet etch</td>
+                                    <td>SiO<sub>2</sub></td>
+                                    <td>Photoresist</td>
+                                    <td>~10:1</td>
+                                </tr>
+                                <tr>
+                                    <td>KOH wet etch</td>
+                                    <td>Silicon</td>
+                                    <td>SiO<sub>2</sub></td>
+                                    <td>~200:1</td>
+                                </tr>
+                                <tr>
+                                    <td>CF<sub>4</sub> plasma</td>
+                                    <td>SiO<sub>2</sub></td>
+                                    <td>Silicon</td>
+                                    <td>~15:1</td>
+                                </tr>
+                                <tr>
+                                    <td>Cl<sub>2</sub>/BCl<sub>3</sub> plasma</td>
+                                    <td>Aluminum</td>
+                                    <td>Photoresist</td>
+                                    <td>~3:1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="example-box">
+                            <h4>&#128269; Worked Example: Calculating Required Resist Thickness</h4>
+                            <p><strong>Problem:</strong> You need to etch through 500 nm of copper using FeCl<sub>3</sub>. What is the minimum resist thickness required?</p>
+                            <p><strong>Given:</strong></p>
+                            <ul style="margin-left:25px;">
+                                <li>Copper thickness: 500 nm</li>
+                                <li>Selectivity (Cu:resist): 50:1</li>
+                                <li>Over-etch factor: 20% (to ensure complete Cu removal)</li>
+                            </ul>
+                            <p><strong>Calculation:</strong></p>
+                            <p style="font-family:monospace;background:#f0f0f0;padding:15px;margin:15px 0;border-radius:5px;">
+                                Total etch depth = 500 nm &times; 1.2 = 600 nm (with over-etch)<br><br>
+                                Resist consumed = Total etch depth / Selectivity<br>
+                                Resist consumed = 600 nm / 50 = 12 nm<br><br>
+                                Add safety margin (2&times;): Minimum resist = 24 nm<br><br>
+                                <strong>Practical recommendation: Use &#8805; 1 Î¼m resist</strong><br>
+                                (Thicker resist also improves adhesion and handling)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Etch Rate Calculations and Endpoint</h3>
+
+                        <p>Precise control of etch time is essential. Understanding etch kinetics enables prediction of process endpoints.</p>
+
+                        <div class="calc-container">
+                            <h4 style="text-align:center;margin-bottom:20px;">&#129518; Interactive Etch Time Calculator</h4>
+                            <div class="calc-inputs">
+                                <div class="calc-group">
+                                    <label for="filmThickness">Film Thickness (nm):</label>
+                                    <input type="number" id="filmThickness" value="1000" min="1">
+                                </div>
+                                <div class="calc-group">
+                                    <label for="etchRate">Etch Rate (nm/min):</label>
+                                    <input type="number" id="etchRate" value="50" min="0.1">
+                                </div>
+                                <div class="calc-group">
+                                    <label for="overEtch">Over-etch (%):</label>
+                                    <input type="number" id="overEtch" value="20" min="0" max="100">
+                                </div>
+                            </div>
+                            <button class="sim-btn" onclick="calculateEtchTime()" style="display:block;margin:0 auto 20px;">Calculate Etch Time</button>
+                            <div class="calc-result" id="etchTimeResult">
+                                Enter values and click calculate
+                            </div>
+                        </div>
+
+                        <div class="industry-note">
+                            <h4>&#127981; Industry Practice: Endpoint Detection</h4>
+                            <p>Advanced fabs don't rely on timed etches alone. They use endpoint detection methods:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li><strong>Optical Emission Spectroscopy (OES):</strong> Monitors plasma light for chemical species changes</li>
+                                <li><strong>Laser Interferometry:</strong> Measures thin film thickness in real-time</li>
+                                <li><strong>Mass Spectrometry:</strong> Detects etch byproducts in exhaust</li>
+                                <li><strong>Reflectometry:</strong> Monitors surface reflectance changes</li>
+                            </ul>
+                            <p style="margin-top:10px;">These techniques detect when the etch reaches an underlying layer, enabling automatic process stop regardless of rate variations.</p>
+                        </div>
+                    </div>
+
+                    <div class="discussion-questions">
+                        <h4> Theory Discussion Questions</h4>
+                        <ol>
+                            <li>Using the Rayleigh equation, calculate the resolution limit for EUV lithography (&#955; = 13.5 nm, NA = 0.33). Why is this technology so revolutionary?</li>
+                            <li>A process has exposure latitude of 5%. Would you call this robust? What might you do to improve it?</li>
+                            <li>Why is the selectivity of photoresist to FeCl<sub>3</sub> so high (>50:1)? What chemical property of the resist contributes to this?</li>
+                            <li>Explain why over-etching is typically necessary despite the risk of increased undercut.</li>
+                            <li>If you needed to etch a feature with very tight CD control, would you prefer wet or dry etching? Justify your answer with the relevant equations.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULATION TAB -->
+        <div id="simulation" class="tab-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header transfer-header">Interactive Pattern Transfer Simulation</div>
+                <div class="card-body">
+                    <p>Explore the complete pattern transfer process with this interactive simulation. Observe how different parameters affect the final etched features.</p>
+
+                    <div class="simulation-container">
+                        <h4 style="text-align:center;margin-bottom:20px;"> Pattern Transfer Process Simulator</h4>
+                        <canvas id="transferCanvas" class="simulation-canvas" width="800" height="500" aria-label="Interactive pattern transfer simulation showing substrate, film, resist, and etching process"></canvas>
+                        
+                        <div class="simulation-controls" style="margin-bottom:20px;">
+                            <div class="slider-container">
+                                <label for="exposureTime">Exposure:</label>
+                                <input type="range" id="exposureTime" min="50" max="150" value="100" aria-label="Exposure time percentage">
+                                <span class="slider-value" id="exposureValue">100%</span>
+                            </div>
+                            <div class="slider-container">
+                                <label for="etchTime">Etch Time:</label>
+                                <input type="range" id="etchTime" min="0" max="100" value="50" aria-label="Etch time percentage">
+                                <span class="slider-value" id="etchValue">50%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="simulation-controls">
+                            <button class="sim-btn" id="stepBtn" onclick="nextStep()">Next Step &#8594;</button>
+                            <button class="sim-btn" id="autoBtn" onclick="toggleAuto()" style="background:#336699;">&#9654; Auto Play</button>
+                            <button class="sim-btn" onclick="resetSimulation()" style="background:#CC0000;">&#8592;º Reset</button>
+                        </div>
+                        
+                        <div id="simStatus" style="text-align:center;margin-top:20px;font-size:1.1rem;color:#003366;font-weight:bold;">
+                            Step 1: Clean Substrate with Metal Film
+                        </div>
+                    </div>
+
+                    <div class="key-concept">
+                        <h4>&#127918; Simulation Guide</h4>
+                        <p>Use the controls to explore each step of the pattern transfer process:</p>
+                        <ol style="margin-left:25px;margin-top:10px;">
+                            <li><strong>Step 1:</strong> Start with clean substrate coated with metal film</li>
+                            <li><strong>Step 2:</strong> Apply photoresist by spin coating</li>
+                            <li><strong>Step 3:</strong> Expose through photomask (adjust exposure slider)</li>
+                            <li><strong>Step 4:</strong> Develop to reveal pattern in resist</li>
+                            <li><strong>Step 5:</strong> Etch exposed metal (adjust etch time slider)</li>
+                            <li><strong>Step 6:</strong> Strip resist to reveal final pattern</li>
+                        </ol>
+                        <p style="margin-top:10px;"><strong>Observe:</strong> How does exposure affect the resist pattern? What happens with too much etch time (undercut)?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">CD Measurement Simulator</div>
+                <div class="card-body">
+                    <p>Practice measuring critical dimensions on etched features. Understanding metrology is essential for process control.</p>
+
+                    <div class="simulation-container">
+                        <h4 style="text-align:center;margin-bottom:20px;">&#128269; Virtual CD Metrology</h4>
+                        <canvas id="metrologyCanvas" class="simulation-canvas" width="800" height="400" aria-label="CD measurement simulator showing feature cross-section"></canvas>
+                        
+                        <div class="simulation-controls">
+                            <div class="slider-container">
+                                <label for="measurePos">Measure Point:</label>
+                                <input type="range" id="measurePos" min="0" max="100" value="50" aria-label="Measurement position">
+                                <span class="slider-value" id="measureValue">50%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-result" id="cdResult" style="margin-top:20px;">
+                            CD at 50% height: -- Î¼m | Top CD: -- Î¼m | Bottom CD: -- Î¼m
+                        </div>
+                    </div>
+
+                    <div class="two-column">
+                        <div class="column-box">
+                            <h4>Where to Measure CD?</h4>
+                            <p>Industry standard is to measure CD at multiple points:</p>
+                            <ul style="margin-left:20px;margin-top:10px;">
+                                <li><strong>Top CD:</strong> At resist/etch surface</li>
+                                <li><strong>Middle CD:</strong> At 50% height (most common)</li>
+                                <li><strong>Bottom CD:</strong> At substrate interface</li>
+                            </ul>
+                            <p style="margin-top:10px;">For isotropic etch, Bottom CD > Middle CD > Top CD due to undercut.</p>
+                        </div>
+                        <div class="column-box">
+                            <h4>Sidewall Angle Calculation</h4>
+                            <p>Sidewall angle indicates etch anisotropy:</p>
+                            <div class="formula-box" style="padding:15px;font-size:1.1rem;margin-top:10px;">
+                                tan(Î¸) = Height / ((Bottom CD - Top CD) / 2)<br><br>
+                                Î¸ = 90&#176; &#8594; Perfectly anisotropic<br>
+                                Î¸ < 90&#176; &#8594; Undercut present
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROCEDURE TAB -->
+        <div id="procedure" class="tab-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header transfer-header">Laboratory Procedure: Complete Pattern Transfer</div>
+                <div class="card-body">
+                    <div class="content-section">
+                        <h3>Experiment Overview</h3>
+                        <p>In this experiment, you will perform a complete pattern transfer process: transferring a test pattern from a photomask through photolithography and wet etching onto a copper-clad substrate. This exercise integrates the lithography concepts from Lab 6 with the etching techniques from Lab 7.</p>
+
+                        <div class="safety-critical">
+                            <h4>&#128680; CRITICAL SAFETY REQUIREMENTS</h4>
+                            <p>This experiment involves hazardous chemicals. Before proceeding, ensure you have:</p>
+                            <ul style="margin-left:25px;margin-top:10px;">
+                                <li>Reviewed and signed the chemical safety acknowledgment form</li>
+                                <li>Located the nearest eyewash station and safety shower</li>
+                                <li>Read the SDS sheets for all chemicals used</li>
+                                <li>Confirmed instructor supervision is available throughout the procedure</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Required Materials</h3>
+                        
+                        <div class="materials-grid">
+                            <div class="material-item">
+                                <span class="material-icon"></span>
+                                <span>Copper-clad FR-4 boards (2" &times; 2")</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#129524;</span>
+                                <span>Positive photoresist (AZ1512 or equiv.)</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon"></span>
+                                <span>Developer solution (AZ300MIF)</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#9879;</span>
+                                <span>Ferric chloride etchant</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#128680;</span>
+                                <span>Test pattern photomask</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon"></span>
+                                <span>UV exposure unit (365-405 nm)</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon"></span>
+                                <span>Hot plate (65&#176;C and 110&#176;C capable)</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#9201;</span>
+                                <span>Timer</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon"></span>
+                                <span>Optical microscope</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#128269;</span>
+                                <span>Ruler or calibrated reticle</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#129508;</span>
+                                <span>Nitrile gloves</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#128253;</span>
+                                <span>Safety goggles</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#128252;</span>
+                                <span>Lab coat</span>
+                            </div>
+                            <div class="material-item">
+                                <span class="material-icon">&#128163;</span>
+                                <span>Chemical waste containers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Detailed Procedure</h3>
+
+                        <div class="timeline">
+                            <div class="timeline-item" data-step="A">
+                                <div class="timeline-content">
+                                    <h4 style="color:#003366;">Part A: Substrate Preparation (15 min)</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="procedure-steps">
+                            <li class="procedure-step">
+                                <div class="step-title">Inspect Copper Surface</div>
+                                <p>Examine the copper-clad board under the microscope. Look for scratches, oxidation (dark spots), or contamination. Document the initial surface condition in your lab notebook.</p>
+                                <div class="step-note"> <strong>Tip:</strong> Severely oxidized boards should be replaced&mdash;heavy oxide reduces adhesion.</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Clean the Substrate</div>
+                                <p>Wearing gloves, clean the board following this sequence:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Rinse with acetone to remove organic contaminants</li>
+                                    <li>Rinse with isopropyl alcohol (IPA) to remove acetone residue</li>
+                                    <li>Rinse with deionized (DI) water</li>
+                                    <li>Dry with clean compressed nitrogen or air</li>
+                                </ul>
+                                <div class="step-note">&#9888; <strong>Caution:</strong> Handle boards by edges only. Fingerprints cause adhesion failures.</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Dehydration Bake</div>
+                                <p>Place the cleaned board on a hot plate at <strong>110&#176;C for 2 minutes</strong> to remove adsorbed moisture. This improves photoresist adhesion significantly.</p>
+                                <div class="step-note">&#128269;Š <strong>Record:</strong> Note hot plate temperature and time in your data sheet.</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Cool Down</div>
+                                <p>Allow the board to cool to room temperature (~2 minutes) before resist application. Applying resist to a hot substrate causes uneven coating.</p>
+                            </li>
+                        </ol>
+
+                        <div class="timeline">
+                            <div class="timeline-item" data-step="B">
+                                <div class="timeline-content">
+                                    <h4 style="color:#003366;">Part B: Photoresist Application (20 min)</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="procedure-steps" style="counter-reset:step-counter 4;">
+                            <li class="procedure-step">
+                                <div class="step-title">Apply Photoresist</div>
+                                <p>If using a spin coater: Place board on chuck, dispense ~2 mL resist, spin at <strong>3000 RPM for 30 seconds</strong>.</p>
+                                <p>If dip coating: Immerse board in resist, withdraw slowly at constant rate (~1 cm/s), allow excess to drain.</p>
+                                <div class="step-note">&#127919; <strong>Target:</strong> Uniform resist thickness of 1-2 Î¼m</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Soft Bake (Pre-bake)</div>
+                                <p>Place the resist-coated board on a hot plate at <strong>65&#176;C for 1 minute</strong>, then increase to <strong>95&#176;C for 1 minute</strong>. This removes solvent from the resist.</p>
+                                <div class="safety-warning" style="margin:15px 0;">
+                                    <h4>&#9888; Temperature Control</h4>
+                                    <p>Do not exceed 110&#176;C during soft bake&mdash;excessive temperature degrades photosensitivity and causes cracking.</p>
+                                </div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Visual Inspection</div>
+                                <p>After cooling, inspect the resist coating under the microscope. Look for:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Uniform color (indicates uniform thickness)</li>
+                                    <li>No comets, streaks, or pinholes</li>
+                                    <li>No edge bead buildup (thick resist at edges)</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="timeline">
+                            <div class="timeline-item" data-step="C">
+                                <div class="timeline-content">
+                                    <h4 style="color:#003366;">Part C: Exposure and Development (30 min)</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="procedure-steps" style="counter-reset:step-counter 7;">
+                            <li class="procedure-step">
+                                <div class="step-title">Align Photomask</div>
+                                <p>Place the photomask (emulsion side down) in contact with the resist-coated board. Ensure intimate contact to minimize diffraction effects. Use a glass plate to apply gentle pressure if needed.</p>
+                                <div class="step-note"> <strong>Note:</strong> For positive resist, dark areas on mask = metal remains after etch</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">UV Exposure</div>
+                                <p>Expose through the mask using the UV source. Recommended starting exposure:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>UV LED (405 nm): 60-90 seconds at 5-10 mW/cm<sup>2</sup></li>
+                                    <li>Mercury lamp (365 nm): 5-15 seconds at 10-20 mW/cm<sup>2</sup></li>
+                                </ul>
+                                <p><strong>Record your exact exposure time and estimated intensity.</strong></p>
+                                <div class="step-note">&#9201; <strong>Exposure test:</strong> Run exposure matrix on scrap piece first if unsure of timing.</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Develop Pattern</div>
+                                <p>Immerse the exposed board in developer solution (e.g., AZ300MIF 1:4 in DI water) with gentle agitation.</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Development time: typically 30-60 seconds</li>
+                                    <li>Watch for pattern to appear&mdash;exposed areas dissolve</li>
+                                    <li>Do not over-develop (causes pattern erosion)</li>
+                                </ul>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Rinse and Inspect</div>
+                                <p>Immediately rinse in DI water for 30 seconds to stop development. Dry with nitrogen. Inspect under microscope:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Are all exposed areas clear (copper visible)?</li>
+                                    <li>Are resist features well-defined with sharp edges?</li>
+                                    <li>Measure and record several feature CDs</li>
+                                </ul>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Hard Bake (Optional)</div>
+                                <p>For improved etch resistance, bake at <strong>110-120&#176;C for 1-2 minutes</strong>. This cross-links the resist, making it more resistant to the etchant.</p>
+                            </li>
+                        </ol>
+
+                        <div class="timeline">
+                            <div class="timeline-item" data-step="D">
+                                <div class="timeline-content">
+                                    <h4 style="color:#003366;">Part D: Etching (45 min)</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="safety-critical">
+                            <h4>&#128680; FERRIC CHLORIDE SAFETY</h4>
+                            <ul style="margin-left:25px;">
+                                <li><strong>Corrosive:</strong> Causes skin and eye burns</li>
+                                <li><strong>Staining:</strong> Permanently stains clothes and surfaces</li>
+                                <li><strong>Ventilation:</strong> Use in fume hood or well-ventilated area</li>
+                                <li><strong>PPE:</strong> Safety glasses, nitrile gloves, lab coat mandatory</li>
+                                <li><strong>First Aid:</strong> Flush skin/eyes with water for 15+ minutes if contact occurs</li>
+                            </ul>
+                        </div>
+
+                        <ol class="procedure-steps" style="counter-reset:step-counter 12;">
+                            <li class="procedure-step">
+                                <div class="step-title">Prepare Etch Bath</div>
+                                <p>In a fume hood, pour ferric chloride solution into a glass or plastic tray. The solution should be at room temperature (20-25&#176;C). For faster etching, the solution can be warmed to 40-50&#176;C (reduces etch time by ~50%).</p>
+                                <div class="step-note">&#128269;Š <strong>Record:</strong> Solution temperature and concentration (if known)</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Begin Etching</div>
+                                <p>Carefully place the patterned board into the etchant. Start your timer immediately. Gently agitate the solution by rocking the tray to ensure fresh etchant reaches all surfaces.</p>
+                                <p><strong>Expected etch time:</strong> 5-15 minutes depending on copper thickness and solution condition.</p>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Monitor Progress</div>
+                                <p>Check the board every 1-2 minutes by briefly lifting it from the solution. Watch for:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Color change from copper (pink/orange) to substrate (typically brown/tan FR-4)</li>
+                                    <li>Pattern becoming visible as copper clears</li>
+                                    <li>Complete clearing of exposed areas</li>
+                                </ul>
+                                <div class="step-note">&#9888; <strong>Warning:</strong> Do not leave the board in etchant for too long after copper clears&mdash;undercut increases rapidly!</div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Remove and Rinse</div>
+                                <p>When etching appears complete (all exposed copper removed), immediately:</p>
+                                <ol style="margin-left:25px;">
+                                    <li>Remove board with plastic tweezers</li>
+                                    <li>Plunge into rinse bath (DI water)</li>
+                                    <li>Rinse thoroughly for 1-2 minutes</li>
+                                    <li>Dry with nitrogen or air</li>
+                                </ol>
+                                <p><strong>Record total etch time.</strong></p>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Strip Photoresist</div>
+                                <p>Remove the remaining photoresist using acetone. The copper pattern underneath should be revealed. Rinse with IPA and DI water, then dry.</p>
+                            </li>
+                        </ol>
+
+                        <div class="timeline">
+                            <div class="timeline-item" data-step="E">
+                                <div class="timeline-content">
+                                    <h4 style="color:#003366;">Part E: Characterization and Analysis (30 min)</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="procedure-steps" style="counter-reset:step-counter 17;">
+                            <li class="procedure-step">
+                                <div class="step-title">Visual Inspection</div>
+                                <p>Examine the final pattern under the microscope. Document:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>Overall pattern quality</li>
+                                    <li>Any defects (shorts, opens, bridging, undercutting)</li>
+                                    <li>Edge definition quality</li>
+                                </ul>
+                                <p>Take photographs for your lab report.</p>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">CD Measurements</div>
+                                <p>Using a calibrated microscope reticle or measurement software, measure and record:</p>
+                                <ul style="margin-left:25px;">
+                                    <li>CD of at least 5 different features</li>
+                                    <li>Compare measured CD to mask CD (calculate bias)</li>
+                                    <li>Calculate CD uniformity (standard deviation)</li>
+                                </ul>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Calculate Pattern Transfer Metrics</div>
+                                <p>Using your measurements, calculate:</p>
+                                <div class="formula-box" style="text-align:left;font-size:1rem;">
+                                    <p><strong>Pattern Transfer Fidelity:</strong> (Measured CD / Mask CD) &times; 100%</p>
+                                    <p><strong>Total Etch Bias:</strong> Mask CD - Measured CD</p>
+                                    <p><strong>Undercut (per side):</strong> Etch Bias / 2</p>
+                                    <p><strong>CD Uniformity:</strong> (Std Dev / Mean CD) &times; 100%</p>
+                                </div>
+                            </li>
+                            
+                            <li class="procedure-step">
+                                <div class="step-title">Clean Up</div>
+                                <p>Properly dispose of all chemical waste in designated containers. Clean work area and equipment. Return all supplies to their designated locations.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Data Recording Sheet</h3>
+                        
+                        <table class="data-table" aria-label="Lab data recording template">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Value</th>
+                                    <th>Units</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dehydration bake temp/time</td>
+                                    <td></td>
+                                    <td>&#176;C / min</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Soft bake temp/time</td>
+                                    <td></td>
+                                    <td>&#176;C / min</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>UV exposure time</td>
+                                    <td></td>
+                                    <td>seconds</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Development time</td>
+                                    <td></td>
+                                    <td>seconds</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Etchant temperature</td>
+                                    <td></td>
+                                    <td>&#176;C</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Total etch time</td>
+                                    <td></td>
+                                    <td>minutes</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Mask CD (target)</td>
+                                    <td></td>
+                                    <td>Î¼m</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Measured CD (avg)</td>
+                                    <td></td>
+                                    <td>Î¼m</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>CD uniformity</td>
+                                    <td></td>
+                                    <td>%</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Pattern fidelity</td>
+                                    <td></td>
+                                    <td>%</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="discussion-questions">
+                        <h4>&#128269; Post-Lab Analysis Questions</h4>
+                        <ol>
+                            <li>How did your measured CD compare to the mask CD? Calculate and explain any bias observed.</li>
+                            <li>If you observed significant undercut, what process changes would you make to reduce it?</li>
+                            <li>Describe any defects you observed. What was the likely cause of each defect?</li>
+                            <li>Based on your etch time and copper thickness, estimate the etch rate (nm/min or Î¼m/min).</li>
+                            <li>If you needed to create 50 Î¼m features with tight tolerances, what would you change about your process?</li>
+                            <li>How would the process differ if you were using negative resist instead of positive resist?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header transfer-header">Knowledge Check: Pattern Transfer</div>
+                <div class="card-body">
+                    <p>Test your understanding of pattern transfer concepts with this quiz. Answer all questions, then click "Submit Quiz" to see your results.</p>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question" data-correct="c">
+                            <p class="question-text">1. What is the primary difference between subtractive and additive pattern transfer?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="a">
+                                    <span>Subtractive uses positive resist; additive uses negative resist</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="b">
+                                    <span>Subtractive is faster; additive produces higher resolution</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="c">
+                                    <span>Subtractive removes material to create patterns; additive deposits material through resist openings</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="d">
+                                    <span>Subtractive works only on metals; additive works only on semiconductors</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="b">
+                            <p class="question-text">2. Using the Rayleigh equation R = k<sub>1</sub> &times; (&#955;/NA), what happens to resolution if you increase the numerical aperture (NA)?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="a">
+                                    <span>Resolution gets worse (larger features)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="b">
+                                    <span>Resolution improves (smaller features possible)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="c">
+                                    <span>Resolution stays the same</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="d">
+                                    <span>The effect depends on the wavelength</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="d">
+                            <p class="question-text">3. If your mask has 100 Î¼m features and you're using isotropic wet etching with a 1:1 undercut ratio on a 35 Î¼m thick copper layer, what will be the final feature width?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="a">
+                                    <span>100 Î¼m (no change)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="b">
+                                    <span>65 Î¼m</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="c">
+                                    <span>135 Î¼m</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="d">
+                                    <span>30 Î¼m</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="a">
+                            <p class="question-text">4. What is the purpose of the soft bake (pre-bake) step in photolithography?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q4" value="a">
+                                    <span>To remove solvent from the photoresist and improve adhesion</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q4" value="b">
+                                    <span>To activate the photoactive compound in the resist</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q4" value="c">
+                                    <span>To harden the resist for improved etch resistance</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q4" value="d">
+                                    <span>To make the resist more sensitive to UV light</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="c">
+                            <p class="question-text">5. An etch selectivity of 50:1 (target material : resist) means:</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q5" value="a">
+                                    <span>The resist etches 50 times faster than the target material</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q5" value="b">
+                                    <span>You need 50 times more resist than target material thickness</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q5" value="c">
+                                    <span>The target material etches 50 times faster than the resist</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q5" value="d">
+                                    <span>The etch process takes 50 minutes</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="b">
+                            <p class="question-text">6. Which defect is most likely caused by excessive etch time?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q6" value="a">
+                                    <span>Resist residue in etched areas</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q6" value="b">
+                                    <span>Severe undercut and narrowed features</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q6" value="c">
+                                    <span>Pattern distortion from thermal stress</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q6" value="d">
+                                    <span>Resist lifting during development</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="a">
+                            <p class="question-text">7. In a positive photoresist process, which areas dissolve during development?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q7" value="a">
+                                    <span>Areas that were exposed to UV light</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q7" value="b">
+                                    <span>Areas that were blocked from UV light</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q7" value="c">
+                                    <span>All areas dissolve equally</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q7" value="d">
+                                    <span>No areas dissolve&mdash;the pattern is created by etching</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="d">
+                            <p class="question-text">8. What is the typical industry target for overlay accuracy relative to critical dimension (CD)?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q8" value="a">
+                                    <span>Equal to the CD</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q8" value="b">
+                                    <span>Half of the CD</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q8" value="c">
+                                    <span>Twice the CD</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q8" value="d">
+                                    <span>Less than one-third of the CD</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="c">
+                            <p class="question-text">9. Why is the dehydration bake performed before applying photoresist?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q9" value="a">
+                                    <span>To clean organic contaminants from the surface</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q9" value="b">
+                                    <span>To oxidize the copper surface for better etching</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q9" value="c">
+                                    <span>To remove moisture and improve resist adhesion</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q9" value="d">
+                                    <span>To make the surface more reflective for better exposure</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="b">
+                            <p class="question-text">10. A process has an exposure latitude of 15%. This indicates:</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q10" value="a">
+                                    <span>The resist is 15% sensitive to UV light</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q10" value="b">
+                                    <span>The exposure dose can vary by &#177;15% and still produce acceptable results</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q10" value="c">
+                                    <span>15% of the substrate area is exposed</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q10" value="d">
+                                    <span>The feature size is reduced by 15% during exposure</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div style="text-align:center;margin-top:30px;">
+                            <button class="sim-btn" onclick="checkQuiz()" style="padding:18px 50px;font-size:1.1rem;">Submit Quiz</button>
+                            <button class="sim-btn" onclick="resetQuiz()" style="background:#666;padding:18px 50px;font-size:1.1rem;margin-left:15px;">Reset</button>
+                        </div>
+
+                        <div class="quiz-score" id="quizScore"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-footer">
+                <a href="lab7.html">&#8592; Previous: Lab 7 - Etching</a>
+                <button class="sim-btn" id="completeBtn" onclick="markLabComplete()" style="background:var(--transfer-green);">Mark Lab 8 Complete &#10003;</button>
+                <a href="lab9.html">Next: Lab 9 - Gold Electrodeposition &#8594;</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Low-Cost Nanotechnology Lab Manual</strong></p>
+            <p>Lab 8: Pattern Transfer | NSF ATE DUE 2301137 | Penn State University</p>
+            <p style="margin-top:15px;opacity:0.8;">&copy; 2024 - Supported by the National Science Foundation Advanced Technological Education Program</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== TAB FUNCTIONALITY =====
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            event.target.setAttribute('aria-selected', 'true');
+        }
+
+        // ===== ETCH TIME CALCULATOR =====
+        function calculateEtchTime() {
+            const thickness = parseFloat(document.getElementById('filmThickness').value);
+            const rate = parseFloat(document.getElementById('etchRate').value);
+            const overEtch = parseFloat(document.getElementById('overEtch').value);
+            
+            if (isNaN(thickness) || isNaN(rate) || isNaN(overEtch) || rate <= 0) {
+                document.getElementById('etchTimeResult').innerHTML = '<span style="color:#CC0000;">Please enter valid values</span>';
+                return;
+            }
+            
+            const baseTime = thickness / rate;
+            const totalTime = baseTime * (1 + overEtch / 100);
+            
+            document.getElementById('etchTimeResult').innerHTML = `
+                <strong>Base etch time:</strong> ${baseTime.toFixed(2)} min<br>
+                <strong>With ${overEtch}% over-etch:</strong> ${totalTime.toFixed(2)} min (${(totalTime * 60).toFixed(0)} seconds)
+            `;
+        }
+
+        // ===== PATTERN TRANSFER SIMULATION =====
+        const canvas = document.getElementById('transferCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentStep = 1;
+        let autoPlay = false;
+        let autoInterval;
+
+        const steps = [
+            'Step 1: Clean Substrate with Metal Film',
+            'Step 2: Apply Photoresist (Spin Coating)',
+            'Step 3: UV Exposure Through Photomask',
+            'Step 4: Develop Resist Pattern',
+            'Step 5: Wet Etch Exposed Metal',
+            'Step 6: Strip Resist - Pattern Complete!'
+        ];
+
+        function drawSimulation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const exposure = parseInt(document.getElementById('exposureTime').value);
+            const etch = parseInt(document.getElementById('etchTime').value);
+            
+            // Colors
+            const substrateColor = '#336699';
+            const metalColor = '#CC9900';
+            const resistColor = '#CC0000';
+            const uvColor = '#9933FF';
+            const maskColor = '#333333';
+            
+            // Dimensions
+            const baseY = 350;
+            const substrateH = 60;
+            const metalH = 40;
+            const resistH = 30;
+            
+            // Draw substrate base
+            ctx.fillStyle = substrateColor;
+            ctx.fillRect(50, baseY, 700, substrateH);
+            ctx.fillStyle = '#fff';
+            ctx.font = '14px Georgia';
+            ctx.textAlign = 'center';
+            ctx.fillText('Substrate (FR-4)', 400, baseY + 35);
+            
+            // Step 1: Metal film on substrate
+            if (currentStep >= 1) {
+                ctx.fillStyle = metalColor;
+                ctx.fillRect(50, baseY - metalH, 700, metalH);
+                if (currentStep === 1) {
+                    ctx.fillStyle = '#333';
+                    ctx.fillText('Copper Film', 400, baseY - 15);
+                }
+            }
+            
+            // Step 2: Photoresist applied
+            if (currentStep >= 2) {
+                ctx.fillStyle = resistColor;
+                ctx.fillRect(50, baseY - metalH - resistH, 700, resistH);
+                if (currentStep === 2) {
+                    ctx.fillStyle = '#fff';
+                    ctx.fillText('Photoresist', 400, baseY - metalH - 10);
+                }
+            }
+            
+            // Step 3: UV Exposure with mask
+            if (currentStep === 3) {
+                // Draw mask
+                ctx.fillStyle = maskColor;
+                ctx.fillRect(50, 80, 200, 30);
+                ctx.fillRect(350, 80, 100, 30);
+                ctx.fillRect(550, 80, 200, 30);
+                
+                // Draw UV rays
+                ctx.strokeStyle = uvColor;
+                ctx.lineWidth = 2;
+                for (let x = 260; x < 350; x += 20) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 40);
+                    ctx.lineTo(x, baseY - metalH - resistH);
+                    ctx.stroke();
+                }
+                for (let x = 460; x < 550; x += 20) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 40);
+                    ctx.lineTo(x, baseY - metalH - resistH);
+                    ctx.stroke();
+                }
+                
+                // Exposure indicator
+                ctx.fillStyle = uvColor;
+                ctx.font = 'bold 16px Georgia';
+                ctx.fillText('UV EXPOSURE: ' + exposure + '%', 400, 60);
+                
+                // Exposed regions change color based on exposure
+                const expAlpha = Math.min(exposure / 100, 1);
+                ctx.fillStyle = `rgba(255, 150, 150, ${expAlpha})`;
+                ctx.fillRect(250, baseY - metalH - resistH, 100, resistH);
+                ctx.fillRect(450, baseY - metalH - resistH, 100, resistH);
+            }
+            
+            // Step 4: Developed pattern
+            if (currentStep >= 4 && currentStep < 6) {
+                // Resist with openings
+                ctx.fillStyle = resistColor;
+                ctx.fillRect(50, baseY - metalH - resistH, 200, resistH);
+                ctx.fillRect(350, baseY - metalH - resistH, 100, resistH);
+                ctx.fillRect(550, baseY - metalH - resistH, 200, resistH);
+                
+                if (currentStep === 4) {
+                    ctx.fillStyle = '#333';
+                    ctx.fillText('Pattern Developed - Exposed Resist Removed', 400, 100);
+                }
+            }
+            
+            // Step 5: Etching
+            if (currentStep >= 5) {
+                const etchDepth = (etch / 100) * metalH;
+                const undercut = (etch / 100) * 15; // Max 15px undercut
+                
+                // Draw etched regions
+                ctx.fillStyle = substrateColor;
+                ctx.fillRect(250 - undercut, baseY - etchDepth, 100 + 2*undercut, etchDepth);
+                ctx.fillRect(450 - undercut, baseY - etchDepth, 100 + 2*undercut, etchDepth);
+                
+                // Redraw remaining metal
+                ctx.fillStyle = metalColor;
+                ctx.fillRect(50, baseY - metalH, 200 - undercut, metalH);
+                ctx.fillRect(350 + undercut, baseY - metalH, 100 - 2*undercut, metalH);
+                ctx.fillRect(550 + undercut, baseY - metalH, 200 - undercut, metalH);
+                
+                if (currentStep === 5) {
+                    // Show resist still present
+                    ctx.fillStyle = resistColor;
+                    ctx.fillRect(50, baseY - metalH - resistH, 200, resistH);
+                    ctx.fillRect(350, baseY - metalH - resistH, 100, resistH);
+                    ctx.fillRect(550, baseY - metalH - resistH, 200, resistH);
+                    
+                    ctx.fillStyle = '#333';
+                    ctx.fillText('Etch Progress: ' + etch + '% | Undercut: ' + undercut.toFixed(1) + ' pixels', 400, 100);
+                }
+            }
+            
+            // Step 6: Final pattern (resist stripped)
+            if (currentStep === 6) {
+                const undercut = (etch / 100) * 15;
+                
+                ctx.fillStyle = metalColor;
+                ctx.fillRect(50, baseY - metalH, 200 - undercut, metalH);
+                ctx.fillRect(350 + undercut, baseY - metalH, 100 - 2*undercut, metalH);
+                ctx.fillRect(550 + undercut, baseY - metalH, 200 - undercut, metalH);
+                
+                ctx.fillStyle = '#009933';
+                ctx.font = 'bold 18px Georgia';
+                ctx.fillText('&#10003; Pattern Transfer Complete!', 400, 100);
+                
+                // Show final CD
+                const finalCD = (100 - 2*undercut).toFixed(1);
+                ctx.fillStyle = '#333';
+                ctx.font = '14px Georgia';
+                ctx.fillText(`Final middle feature CD: ${finalCD} px (Mask: 100 px, Bias: ${(-2*undercut).toFixed(1)} px)`, 400, 130);
+            }
+            
+            // Draw legend
+            ctx.font = '12px Georgia';
+            ctx.textAlign = 'left';
+            
+            ctx.fillStyle = substrateColor;
+            ctx.fillRect(50, 440, 20, 15);
+            ctx.fillStyle = '#333';
+            ctx.fillText('Substrate', 75, 452);
+            
+            ctx.fillStyle = metalColor;
+            ctx.fillRect(160, 440, 20, 15);
+            ctx.fillStyle = '#333';
+            ctx.fillText('Copper', 185, 452);
+            
+            ctx.fillStyle = resistColor;
+            ctx.fillRect(260, 440, 20, 15);
+            ctx.fillStyle = '#333';
+            ctx.fillText('Photoresist', 285, 452);
+            
+            ctx.fillStyle = maskColor;
+            ctx.fillRect(380, 440, 20, 15);
+            ctx.fillStyle = '#333';
+            ctx.fillText('Mask (dark areas)', 405, 452);
+        }
+
+        function nextStep() {
+            if (currentStep < 6) {
+                currentStep++;
+                drawSimulation();
+                document.getElementById('simStatus').textContent = steps[currentStep - 1];
+            }
+        }
+
+        function toggleAuto() {
+            autoPlay = !autoPlay;
+            const btn = document.getElementById('autoBtn');
+            
+            if (autoPlay) {
+                btn.textContent = '&#9208; Pause';
+                btn.style.background = '#CC0000';
+                autoInterval = setInterval(() => {
+                    if (currentStep < 6) {
+                        nextStep();
+                    } else {
+                        toggleAuto();
+                    }
+                }, 2000);
+            } else {
+                btn.textContent = '&#9654; Auto Play';
+                btn.style.background = '#336699';
+                clearInterval(autoInterval);
+            }
+        }
+
+        function resetSimulation() {
+            currentStep = 1;
+            autoPlay = false;
+            clearInterval(autoInterval);
+            document.getElementById('autoBtn').textContent = '&#9654; Auto Play';
+            document.getElementById('autoBtn').style.background = '#336699';
+            document.getElementById('exposureTime').value = 100;
+            document.getElementById('etchTime').value = 50;
+            document.getElementById('exposureValue').textContent = '100%';
+            document.getElementById('etchValue').textContent = '50%';
+            document.getElementById('simStatus').textContent = steps[0];
+            drawSimulation();
+        }
+
+        // Slider event listeners
+        document.getElementById('exposureTime').addEventListener('input', function(e) {
+            document.getElementById('exposureValue').textContent = e.target.value + '%';
+            drawSimulation();
+        });
+
+        document.getElementById('etchTime').addEventListener('input', function(e) {
+            document.getElementById('etchValue').textContent = e.target.value + '%';
+            drawSimulation();
+        });
+
+        // ===== CD METROLOGY SIMULATION =====
+        const metroCanvas = document.getElementById('metrologyCanvas');
+        const metroCtx = metroCanvas.getContext('2d');
+
+        function drawMetrology() {
+            metroCtx.clearRect(0, 0, metroCanvas.width, metroCanvas.height);
+            const measurePos = parseInt(document.getElementById('measurePos').value);
+            
+            // Feature dimensions (simulating undercut)
+            const topCD = 80;
+            const bottomCD = 120;
+            const featureHeight = 150;
+            const baseY = 300;
+            const centerX = 400;
+            
+            // Calculate CD at measurement position
+            const heightRatio = measurePos / 100;
+            const cdAtMeasure = topCD + (bottomCD - topCD) * heightRatio;
+            
+            // Draw substrate
+            metroCtx.fillStyle = '#336699';
+            metroCtx.fillRect(100, baseY, 600, 60);
+            
+            // Draw feature with tapered sidewalls
+            metroCtx.fillStyle = '#CC9900';
+            metroCtx.beginPath();
+            metroCtx.moveTo(centerX - bottomCD/2, baseY);
+            metroCtx.lineTo(centerX - topCD/2, baseY - featureHeight);
+            metroCtx.lineTo(centerX + topCD/2, baseY - featureHeight);
+            metroCtx.lineTo(centerX + bottomCD/2, baseY);
+            metroCtx.closePath();
+            metroCtx.fill();
+            metroCtx.strokeStyle = '#333';
+            metroCtx.lineWidth = 2;
+            metroCtx.stroke();
+            
+            // Draw measurement line
+            const measureY = baseY - featureHeight * (1 - heightRatio);
+            const leftX = centerX - cdAtMeasure/2;
+            const rightX = centerX + cdAtMeasure/2;
+            
+            metroCtx.strokeStyle = '#CC0000';
+            metroCtx.lineWidth = 3;
+            metroCtx.setLineDash([5, 5]);
+            metroCtx.beginPath();
+            metroCtx.moveTo(leftX, measureY);
+            metroCtx.lineTo(rightX, measureY);
+            metroCtx.stroke();
+            metroCtx.setLineDash([]);
+            
+            // Draw measurement markers
+            metroCtx.fillStyle = '#CC0000';
+            metroCtx.beginPath();
+            metroCtx.arc(leftX, measureY, 6, 0, Math.PI * 2);
+            metroCtx.arc(rightX, measureY, 6, 0, Math.PI * 2);
+            metroCtx.fill();
+            
+            // Draw height reference lines
+            metroCtx.strokeStyle = '#666';
+            metroCtx.lineWidth = 1;
+            metroCtx.setLineDash([3, 3]);
+            metroCtx.beginPath();
+            metroCtx.moveTo(100, baseY);
+            metroCtx.lineTo(700, baseY);
+            metroCtx.moveTo(100, baseY - featureHeight);
+            metroCtx.lineTo(700, baseY - featureHeight);
+            metroCtx.stroke();
+            metroCtx.setLineDash([]);
+            
+            // Labels
+            metroCtx.fillStyle = '#333';
+            metroCtx.font = '14px Georgia';
+            metroCtx.textAlign = 'left';
+            metroCtx.fillText('Bottom (0%)', 710, baseY + 5);
+            metroCtx.fillText('Top (100%)', 710, baseY - featureHeight + 5);
+            metroCtx.fillText(`Measure: ${measurePos}%`, 710, measureY + 5);
+            
+            // Title
+            metroCtx.font = 'bold 16px Georgia';
+            metroCtx.textAlign = 'center';
+            metroCtx.fillText('Feature Cross-Section with CD Measurement', 400, 30);
+            
+            // Update results
+            const sidewallAngle = Math.atan(featureHeight / ((bottomCD - topCD) / 2)) * (180 / Math.PI);
+            document.getElementById('cdResult').innerHTML = `
+                <strong>CD at ${measurePos}% height:</strong> ${cdAtMeasure.toFixed(1)} Î¼m | 
+                <strong>Top CD:</strong> ${topCD} Î¼m | 
+                <strong>Bottom CD:</strong> ${bottomCD} Î¼m | 
+                <strong>Sidewall Angle:</strong> ${sidewallAngle.toFixed(1)}&#176;
+            `;
+        }
+
+        document.getElementById('measurePos').addEventListener('input', function(e) {
+            document.getElementById('measureValue').textContent = e.target.value + '%';
+            drawMetrology();
+        });
+
+        // ===== QUIZ FUNCTIONALITY =====
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let correct = 0;
+            const total = questions.length;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.dataset.correct;
+                const selected = q.querySelector(`input[name="q${index + 1}"]:checked`);
+                const feedback = q.querySelector('.quiz-feedback');
+                const options = q.querySelectorAll('.quiz-option');
+                
+                options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+
+                if (selected) {
+                    const selectedOption = selected.closest('.quiz-option');
+                    if (selected.value === correctAnswer) {
+                        correct++;
+                        selectedOption.classList.add('correct');
+                        feedback.textContent = '&#10003; Correct!';
+                        feedback.className = 'quiz-feedback show correct';
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedback.textContent = '&#10007; Incorrect. The correct answer is highlighted above.';
+                        feedback.className = 'quiz-feedback show incorrect';
+                    }
+                } else {
+                    feedback.textContent = 'Please select an answer.';
+                    feedback.className = 'quiz-feedback show incorrect';
+                }
+            });
+
+            const percentage = Math.round((correct / total) * 100);
+            const scoreDiv = document.getElementById('quizScore');
+            scoreDiv.innerHTML = `
+                <h3>Your Score: ${correct}/${total} (${percentage}%)</h3>
+                <p style="margin-top:10px;">${percentage >= 80 ? ' Excellent! You have mastered the pattern transfer concepts.' : percentage >= 60 ? ' Good work! Review the sections you missed and try again.' : '&#128218; Keep studying! Review the lecture and theory content before retaking.'}</p>
+            `;
+            scoreDiv.style.display = 'block';
+
+            // Store quiz score
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            labProgress.lab8Quiz = percentage;
+            localStorage.setItem('labProgress', JSON.stringify(labProgress));
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-question').forEach(q => {
+                q.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct', 'incorrect'));
+                q.querySelector('.quiz-feedback').className = 'quiz-feedback';
+            });
+            document.getElementById('quizScore').style.display = 'none';
+        }
+
+        // ===== LAB COMPLETION =====
+        function markLabComplete() {
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            labProgress.lab8 = true;
+            localStorage.setItem('labProgress', JSON.stringify(labProgress));
+            
+            const btn = document.getElementById('completeBtn');
+            btn.textContent = '&#10003; Lab 8 Completed!';
+            btn.style.background = '#009933';
+            btn.disabled = true;
+        }
+
+        // Check if already completed
+        document.addEventListener('DOMContentLoaded', () => {
+            const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+            if (labProgress.lab8) {
+                const btn = document.getElementById('completeBtn');
+                btn.textContent = '&#10003; Lab 8 Completed!';
+                btn.style.background = '#009933';
+            }
+            
+            // Initialize simulations
+            drawSimulation();
+            drawMetrology();
+        });
+    </script>
+</body>
+</html>

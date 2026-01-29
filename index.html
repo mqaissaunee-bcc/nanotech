@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low-Cost Nanotechnology Lab Manual | Penn State</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--primary-blue:#003366;--secondary-blue:#336699;--accent-teal:#009999;--accent-gold:#CC9900;--light-gray:#F0F0F0;--medium-gray:#CCCCCC;--dark-gray:#333333;--white:#FFFFFF;--success-green:#009933;--warning-orange:#FF6600;--error-red:#CC0000;--highlight-yellow:#FFFF99}
+        body{font-family:Georgia,'Times New Roman',serif;line-height:1.8;color:var(--dark-gray);background:var(--light-gray)}
+        .skip-link{position:absolute;top:-100px;left:0;background:var(--primary-blue);color:var(--white);padding:10px 20px;z-index:10000;text-decoration:none}
+        .skip-link:focus{top:0}
+        header{background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));color:var(--white);padding:30px 20px;box-shadow:0 4px 6px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+        .logo-section{display:flex;align-items:center;gap:20px}
+        .logo-icon{width:80px;height:80px;background:var(--accent-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:var(--primary-blue)}
+        .site-title{font-size:1.8rem;font-weight:bold}
+        .site-subtitle{font-size:1rem;opacity:0.9;margin-top:5px}
+        main{max-width:1200px;margin:0 auto;padding:40px 20px}
+        .hero{background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));color:var(--white);padding:60px 40px;border-radius:12px;text-align:center;margin-bottom:40px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+        .hero h1{font-size:2.5rem;margin-bottom:20px}
+        .hero p{font-size:1.2rem;max-width:800px;margin:0 auto 30px;opacity:0.95;line-height:1.8}
+        .hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:50px;margin-top:30px}
+        .stat-item{text-align:center}
+        .stat-number{font-size:3rem;font-weight:bold;color:var(--accent-gold)}
+        .stat-label{font-size:1rem;opacity:0.9}
+        .card{background:var(--white);border-radius:12px;box-shadow:0 3px 15px rgba(0,0,0,0.1);margin-bottom:30px;overflow:hidden}
+        .card-header{background:var(--primary-blue);color:var(--white);padding:20px 25px;font-size:1.3rem;font-weight:bold}
+        .card-body{padding:30px}
+        .card-body p{margin-bottom:15px}
+        .card-body ul{margin-left:25px;margin-bottom:15px}
+        .card-body li{margin-bottom:8px}
+        .lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:25px;margin-top:30px}
+        .lab-card{background:var(--white);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;overflow:hidden;text-decoration:none;color:inherit;display:block}
+        .lab-card:hover{transform:translateY(-8px);box-shadow:0 12px 35px rgba(0,0,0,0.15)}
+        .lab-card:focus{outline:3px solid var(--accent-gold);outline-offset:2px}
+        .lab-card-header{background:linear-gradient(135deg,var(--secondary-blue),var(--accent-teal));color:var(--white);padding:25px;display:flex;align-items:center;gap:20px}
+        .lab-number{background:var(--accent-gold);color:var(--primary-blue);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:bold;flex-shrink:0}
+        .lab-title{font-size:1.2rem;font-weight:bold}
+        .lab-card-body{padding:25px}
+        .lab-card-body p{color:var(--dark-gray);line-height:1.7}
+        .lab-duration{display:inline-block;background:var(--light-gray);color:var(--secondary-blue);padding:5px 12px;border-radius:20px;font-size:0.85rem;margin-top:15px;font-weight:bold}
+        .section-title{color:var(--primary-blue);font-size:1.8rem;margin:50px 0 20px;padding-bottom:10px;border-bottom:3px solid var(--accent-teal)}
+        .two-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin:25px 0}
+        .feature-box{background:var(--white);padding:25px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08);border-left:4px solid var(--accent-teal)}
+        .feature-box h4{color:var(--primary-blue);margin-bottom:12px;font-size:1.1rem}
+        .glossary-preview{background:var(--highlight-yellow);padding:20px;border-radius:8px;margin-top:20px}
+        .glossary-preview h4{color:var(--primary-blue);margin-bottom:10px}
+        footer{background:var(--dark-gray);color:var(--white);padding:50px 20px;margin-top:60px}
+        .footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+        .footer-section h4{color:var(--accent-gold);margin-bottom:20px;font-size:1.2rem}
+        .footer-section p{font-size:0.95rem;line-height:1.9}
+        .footer-section ul{list-style:none;margin-top:10px}
+        .footer-section li{margin-bottom:8px}
+        .footer-section a{color:var(--accent-teal);text-decoration:none}
+        .footer-section a:hover{text-decoration:underline}
+        .footer-bottom{text-align:center;margin-top:40px;padding-top:25px;border-top:1px solid #555;font-size:0.9rem}
+        .progress-tracker{background:var(--white);border-radius:12px;padding:25px;margin-bottom:30px;box-shadow:0 3px 15px rgba(0,0,0,0.1)}
+        .progress-tracker h3{margin-bottom:15px;color:var(--primary-blue)}
+        .progress-bar-container{background:var(--light-gray);border-radius:12px;height:30px;overflow:hidden}
+        .progress-bar{background:linear-gradient(90deg,var(--accent-teal),var(--success-green));height:100%;border-radius:12px;transition:width 0.5s ease;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:bold}
+        .quick-links{display:flex;flex-wrap:wrap;gap:15px;margin-top:20px}
+        .quick-link{background:var(--accent-teal);color:var(--white);padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;transition:background 0.3s}
+        .quick-link:hover{background:var(--secondary-blue)}
+        @media(max-width:768px){
+            .header-content{flex-direction:column;text-align:center}
+            .hero h1{font-size:1.8rem}
+            .hero p{font-size:1rem}
+            .stat-number{font-size:2.2rem}
+            .lab-grid{grid-template-columns:1fr}
+            .section-title{font-size:1.5rem}
+        }
+        a:focus,button:focus{outline:3px solid var(--accent-gold);outline-offset:2px}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon" aria-hidden="true">LCN</div>
+                <div>
+                    <div class="site-title">Low-Cost Nanotechnology Lab Manual</div>
+                    <div class="site-subtitle">NSF DUE 2301137 | Penn State University</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="hero">
+            <h1>Welcome to Low-Cost Nanotechnology</h1>
+            <p>Explore the fascinating world of nanotechnology through hands-on experiments designed for educational institutions. This comprehensive lab manual introduces semiconductor manufacturing concepts using accessible equipment and materials, bringing industry-relevant training to any classroom.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Complete Labs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3-4 hrs</div>
+                    <div class="stat-label">Per Lab Session</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$500B+</div>
+                    <div class="stat-label">Industry Value</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-tracker">
+            <h3>Your Learning Progress</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="overallProgress" style="width:0%;">0% Complete</div>
+            </div>
+            <div class="quick-links">
+                <a href="#labs" class="quick-link">View All Labs</a>
+                <a href="glossary.html" class="quick-link">Glossary</a>
+                <a href="resources.html" class="quick-link">Resources</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">About This Lab Manual</div>
+            <div class="card-body">
+                <p>Nanotechnology has a major influence on day-to-day life &ndash; from cars to clothes, computers to medicine, nanotechnology continues to evolve and further impact the world. In 2024 alone, the semiconductor industry accounted for over half a trillion USD in value, making it one of the most profitable industries in the world today.</p>
+                
+                <p>This lab manual was developed through <strong>NSF ATE DUE 2301137</strong> and is a free educational resource for institutions looking to integrate hands-on nanotechnology activities into their programs. The labs cover concepts ranging from cleanroom technology to photolithography to electrodeposition, all designed to be representative of industry practices while remaining accessible.</p>
+
+                <div class="two-column">
+                    <div class="feature-box">
+                        <h4>&#128218; Modular Design</h4>
+                        <p>Labs are not cumulative and can be used in a pick-and-choose format based on your course design and available equipment.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>&#9201; Comprehensive Sessions</h4>
+                        <p>Each lab is designed to support approximately 3-4 hours of combined lecture content and hands-on activities.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4> Industry-Relevant</h4>
+                        <p>Experiments introduce students to real semiconductor manufacturing processes and nanotechnology concepts used in industry.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>&#127891; Educational Focus</h4>
+                        <p>Includes learning objectives, discussion questions, knowledge checks, and hands-on procedures for effective teaching.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="labs">Laboratory Modules</h2>
+        <p style="margin-bottom:25px;font-size:1.1rem;">Click on any lab to access the complete lesson with lecture content, hands-on experiments, simulations, and assessments.</p>
+        
+        <div class="lab-grid">
+            <a href="lab1.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">1</div>
+                    <div class="lab-title">Introduction to Cleanrooms</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Build a mini-cleanroom simulator and visualize particulate control using HEPA filtration principles. Learn ISO classifications, contamination sources, and airflow patterns essential to semiconductor manufacturing.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab2.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">2</div>
+                    <div class="lab-title">Vacuum Assembly & Troubleshooting</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Learn vacuum system design, assembly, and troubleshooting fundamentals. Understand different pump types, pressure ranges, and leak detection methods critical for nanofabrication.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab3.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">3</div>
+                    <div class="lab-title">Vacuum Concepts</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Explore mean free path, vapor pressure, and vacuum physics fundamentals. Conduct calculations and experiments demonstrating why vacuum environments are essential for nanotechnology.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab4.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">4</div>
+                    <div class="lab-title">Plasma Technology</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Create plasma and perform surface modification studies. Understand the fourth state of matter, contact angle measurements, and how plasma treatment changes surface properties.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab5.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">5</div>
+                    <div class="lab-title">Thermal Evaporation</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Observe physical vapor deposition and thin film metallization. Learn about evaporation sources, crystal thickness monitors, and the physics of vapor-based film growth.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab6.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">6</div>
+                    <div class="lab-title">Photolithography</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Create photomasks and transfer patterns using UV light exposure. Understand positive vs. negative photoresists, the lithography process flow, and pattern resolution limits.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab7.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">7</div>
+                    <div class="lab-title">Etching</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Learn wet etching fundamentals, etch selectivity, and isotropic vs. anisotropic etch profiles. Perform chemical etching experiments and understand etch rate calculations.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab8.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">8</div>
+                    <div class="lab-title">Pattern Transfer</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Combine lithography and etching for complete pattern transfer onto substrates. Understand how these integrated processes create the complex structures in modern electronics.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab9.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">9</div>
+                    <div class="lab-title">Gold Electrodeposition</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Deposit gold films electrochemically and observe optical property changes with film thickness. Learn oxidation-reduction chemistry and electrochemical cell principles.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+
+            <a href="lab10.html" class="lab-card">
+                <div class="lab-card-header">
+                    <div class="lab-number">10</div>
+                    <div class="lab-title">Layer-by-Layer Deposition</div>
+                </div>
+                <div class="lab-card-body">
+                    <p>Perform electrostatic self-assembly of gold nanoparticles using the LBL method. Explore the Faraday-Tyndall effect and observe how film color changes with nanoparticle layers.</p>
+                    <span class="lab-duration">&#9201; 3-4 Hours</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">Course Resources</h2>
+        <div class="two-column">
+            <div class="card">
+                <div class="card-header">&#128214; Glossary</div>
+                <div class="card-body">
+                    <p>Comprehensive glossary of nanotechnology and semiconductor manufacturing terms used throughout this lab manual.</p>
+                    <div class="glossary-preview">
+                        <h4>Sample Terms:</h4>
+                        <p><strong>HEPA Filter:</strong> High-Efficiency Particulate Air filter removing &#8805;99.97% of particles &#8805;0.3&#181;m.</p>
+                        <p><strong>Mean Free Path:</strong> Average distance a molecule travels before collision.</p>
+                    </div>
+                    <a href="glossary.html" class="quick-link" style="display:inline-block;margin-top:15px;">View Full Glossary</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">&#128279; Additional Resources</div>
+                <div class="card-body">
+                    <p>External resources, virtual tours, and supplementary materials to enhance your learning experience.</p>
+                    <ul>
+                        <li><strong>Cornell Nanoscale VR Tour:</strong> Virtual reality cleanroom experience</li>
+                        <li><strong>NSF Nanotechnology Resources:</strong> Educational materials and funding opportunities</li>
+                        <li><strong>Semiconductor Industry Association:</strong> Industry data and workforce information</li>
+                    </ul>
+                    <a href="resources.html" class="quick-link" style="display:inline-block;margin-top:15px;">View All Resources</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About This Project</h4>
+                <p>This lab manual was developed through NSF ATE DUE 2301137 and is a free educational resource for institutions integrating hands-on nanotechnology activities into their programs.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Authors</h4>
+                <p>Treylor E. Shirley, M.S.<br>
+                Zachary R. Gray, PhD<br>
+                Amy Xin, PhD</p>
+                <p style="margin-top:15px;"><strong>Penn State University</strong></p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#labs">All Labs</a></li>
+                    <li><a href="glossary.html">Glossary</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="https://www.nsf.gov/ate" target="_blank" rel="noopener">NSF ATE Program</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Low-Cost Nanotechnology Lab Manual | Volume 1 | Penn State University</p>
+            <p style="margin-top:10px;opacity:0.8;">Supported by the National Science Foundation Advanced Technological Education Program</p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress tracking across labs
+        const labProgress = JSON.parse(localStorage.getItem('labProgress')) || {};
+        
+        function updateProgressDisplay() {
+            const completedLabs = Object.values(labProgress).filter(v => v === true).length;
+            const totalLabs = 10;
+            const percentage = Math.round((completedLabs / totalLabs) * 100);
+            const progressBar = document.getElementById('overallProgress');
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+                progressBar.textContent = percentage + '% Complete';
+            }
+        }
+        
+        updateProgressDisplay();
+    </script>
+</body>
+</html>
